@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketWeb Studio — Katalog Jasa Pembuatan Website Modern</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#home" class="brand nav-link">
+      <span class="brand-badge">MW</span>
+      <span>MarketWeb Studio</span>
+    </a>
+
+    <div class="nav-right">
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#katalog" class="nav-link">Katalog Template</a>
+        <a href="#keunggulan" class="nav-link">Keunggulan</a>
+        <a href="#cara-pesan" class="nav-link">Cara Pesan</a>
+      </nav>
+
+      <!-- Tombol Admin untuk Tambah / Edit / Hapus Template -->
+      <button type="button" class="btn-admin-toggle" id="openAdminBtn">
+        + Kelola Template
+      </button>
+
+      <!-- Burger Menu HP -->
+      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menu navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <span class="hero-pill">Siap Online Cepat • Tanpa Potongan Komisi</span>
+        <h1>Website Modern untuk Bikin Usahamu Makin Dipercaya & Banjir Order</h1>
+        <p>
+          Pilih desain template siap pakai untuk Kafe, Toko Online, UMKM, maupun Company Profile. Pelanggan tinggal klik katalog dan pesanan langsung masuk ke WhatsApp kamu.
+        </p>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn-cta nav-link">Lihat Katalog Template</a>
+          <button type="button" class="btn-outline" id="heroConsultBtn">Konsultasi Gratis via WA</button>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong id="heroBuyerCount">0</strong>
+            <span>Pembeli Produk Kami</span>
+          </div>
+          <div>
+            <strong id="heroProductCount">0</strong>
+            <span>Jumlah Produk Template</span>
+          </div>
+          <div>
+            <strong>1–2 Hari</strong>
+            <span>Estimasi Website Tayang</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KATALOG TEMPLATE & FILTER KATEGORI -->
+    <section id="katalog" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Pilihan Desain</span>
+          <h2>Katalog Template Website</h2>
+        </div>
+        <span class="count-label" id="templateCount">Menampilkan 3 template</span>
+      </div>
+
+      <!-- Filter Kategori + Pencarian -->
+      <div class="filter-bar">
+        <div class="category-pills" id="categoryPills">
+          <button type="button" class="cat-pill active" data-cat="Semua">Semua</button>
+          <button type="button" class="cat-pill" data-cat="Kafe & Kuliner">Kafe & Kuliner</button>
+          <button type="button" class="cat-pill" data-cat="Toko Online & UMKM">Toko Online & UMKM</button>
+          <button type="button" class="cat-pill" data-cat="Company Profile">Company Profile</button>
+          <button type="button" class="cat-pill" data-cat="Landing Page">Landing Page</button>
+        </div>
+
+        <input
+          type="text"
+          id="searchTemplateInput"
+          class="search-template"
+          placeholder="Cari nama template atau fitur..."
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Grid Kartu Template -->
+      <div class="template-grid" id="templateGrid"></div>
+    </section>
+
+    <!-- 3. KEUNGGULAN -->
+    <section id="keunggulan" class="section-block alt-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Kenapa Memilih Kami</span>
+          <h2>Dirancang Praktis untuk Pemilik Usaha</h2>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon">📱</span>
+          <h3>Tampilan Rapi di HP & Laptop</h3>
+          <p>Navigasi burger menu otomatis di layar HP sehingga calon pembelimu betah melihat produk tanpa perlu zoom.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">💬</span>
+          <h3>Checkout Langsung ke WhatsApp</h3>
+          <p>Rincian pesanan, jumlah item, dan alamat pembeli tersusun otomatis ke chat WhatsApp tanpa potongan biaya aplikasi.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-icon">⚡</span>
+          <h3>Terima Beres & Cepat Tayang</h3>
+          <p>Kamu cukup kirim foto produk, daftar harga, dan nomor WA—tampilan website langsung kami siapkan hingga online.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CARA PESAN -->
+    <section id="cara-pesan" class="section-block">
+      <div class="steps-box">
+        <div class="steps-head">
+          <span class="eyebrow">Alur Mudah</span>
+          <h2>5 Langkah Punya Website Sendiri</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <h4>Pilih Template</h4>
+            <p>Coba demo live di katalog dan pilih desain yang paling cocok dengan usahamu.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <h4>Kirim Template Web</h4>
+            <p>Setelah yakin dengan template web yang tersedia pada katalog kami, klik tombol pesan dan kamu akan beralih ke WA bisnis kami.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <h4>Kirim Data & Pembayaran Muka</h4>
+            <p>Setelah berada di WA bisnis kami, kirim nama & nomor telepon, lalu kami kirimkan metode pembayaran (QRIS atau Transfer) untuk DP pertama.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <h4>Kirim Komponen Produk</h4>
+            <p>Kirim foto produk yang ingin ditampilkan ke web, beserta nama brand dan logo brand usahamu.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-num">5</span>
+            <h4>Finishing & Publish</h4>
+            <p>Kami kirimkan preview website jadinya. Jika sudah cocok, lanjut pelunasan dan link web aktif langsung dikirim!</p>
+          </div>
+          <div class="step-item highlight-step">
+            <span class="step-num">!</span>
+            <h4>Garansi Revisi</h4>
+            <p>Jika ada bagian yang kurang sesuai, kamu bisa minta perbaikan kepada kami. Gratis 3 kali revisi & konsultasi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>MarketWeb Studio • Jasa Pembuatan Website Modern & Katalog Digital</p>
+  </footer>
+
+  <!-- MODAL KELOLA TEMPLATE (TAMBAH / EDIT / HAPUS TEMPLATE BEBAS) -->
+  <div class="modal-overlay" id="adminOverlay" hidden></div>
+  <div class="admin-modal" id="adminModal" hidden>
+    <div class="modal-head">
+      <h3>Kelola Katalog Template</h3>
+      <button type="button" class="close-modal-btn" id="closeAdminBtn" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Pengaturan cepat jumlah pembeli -->
+      <div class="buyer-counter-box">
+        <label for="adminBuyerInput">
+          <span>Jumlah Pembeli di Hero (otomatis +1 saat ada order)</span>
+          <div class="buyer-input-row">
+            <input type="number" id="adminBuyerInput" min="0" />
+            <button type="button" class="btn-demo" id="saveBuyerCountBtn">Update Angka</button>
+          </div>
+        </label>
+      </div>
+
+      <form id="addTemplateForm" class="admin-form">
+        <h4 id="formModeTitle">+ Tambah Template Baru</h4>
+        <input type="hidden" id="editTemplateId" />
+
+        <div class="form-grid-2">
+          <label>
+            <span>Nama Template *</span>
+            <input type="text" id="tplName" placeholder="Contoh: Kopi Senja Catalog" required />
+          </label>
+          <label>
+            <span>Kategori *</span>
+            <select id="tplCategory" required>
+              <option value="Kafe & Kuliner">Kafe & Kuliner</option>
+              <option value="Toko Online & UMKM">Toko Online & UMKM</option>
+              <option value="Company Profile">Company Profile</option>
+              <option value="Landing Page">Landing Page</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label>
+            <span>Harga Paket (Rp) *</span>
+            <input type="number" id="tplPrice" placeholder="650000" min="0" required />
+          </label>
+          <label>
+            <span>Label Badge (Opsional)</span>
+            <input type="text" id="tplBadge" placeholder="Misal: Terlaris / Baru" />
+          </label>
+        </div>
+
+        <label>
+          <span>Link Demo Live (URL Netlify/Web) *</span>
+          <input type="url" id="tplDemoUrl" placeholder="https://nama-demo.netlify.app/" required />
+        </label>
+
+        <label>
+          <span>URL Gambar Preview (Opsional, kosongkan untuk gambar default)</span>
+          <input type="url" id="tplImageUrl" placeholder="https://images.unsplash.com/..." />
+        </label>
+
+        <label>
+          <span>Deskripsi Singkat & Fitur Utama *</span>
+          <textarea id="tplDesc" rows="2" placeholder="Contoh: Menu digital responsif, keranjang belanja, & tombol order langsung ke WA." required></textarea>
+        </label>
+
+        <div class="form-actions-row">
+          <button type="submit" class="btn-cta full-width" id="submitTemplateBtn">Simpan ke Katalog</button>
+          <button type="button" class="btn-cancel-edit" id="cancelEditBtn" hidden>Batal</button>
+        </div>
+      </form>
+
+      <div class="manage-list-section">
+        <div class="manage-list-head">
+          <h4>Daftar Template Saat Ini</h4>
+          <button type="button" class="btn-reset-default" id="resetDefaultBtn">Reset ke Bawaan</button>
+        </div>
+        <div class="manage-list" id="manageTemplateList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PEMESANAN TEMPLATE KE WHATSAPP -->
+  <div class="modal-overlay" id="orderOverlay" hidden></div>
+  <div class="order-modal" id="orderModal" hidden>
+    <div class="modal-head">
+      <h3>Pesan Pembuatan Website</h3>
+      <button type="button" class="close-modal-btn" id="closeOrderBtn" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="selected-tpl-box" id="selectedTplBox"></div>
+
+      <form id="orderTemplateForm" class="admin-form">
+        <label>
+          <span>Nama Kamu *</span>
+          <input type="text" id="clientName" placeholder="Masukkan nama lengkap" required />
+        </label>
+
+        <label>
+          <span>Nama Usaha / Brand *</span>
+          <input type="text" id="clientBrand" placeholder="Contoh: Kedai Kopi Dual Stage" required />
+        </label>
+
+        <label>
+          <span>Catatan / Permintaan Tambahan</span>
+          <textarea id="clientNote" rows="2" placeholder="Misal: Mau ganti warna dominan hijau botol & tambah halaman promo"></textarea>
+        </label>
+
+        <button type="submit" class="btn-cta full-width">Lanjut Kirim Pesanan ke WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Perubahan disimpan</div>
+
+  <script>
+    // GANTI NOMOR WHATSAPP KAMU DI SINI (Awalan 62)
+    const NOMOR_WA_ADMIN = "6281234567890";
+
+    const DEFAULT_TEMPLATES = [
+      {
+        id: 101,
+        name: "Dual Stage — Katalog Kafe & Kopi",
+        category: "Kafe & Kuliner",
+        price: 650000,
+        badge: "Terlaris",
+        demoUrl: "#katalog",
+        image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80",
+        desc: "Desain hangat modern untuk kedai kopi & resto. Lengkap dengan daftar menu, jam buka, lokasi, dan pesan langsung via WA."
+      },
+      {
+        id: 102,
+        name: "TrendPulse — Toko Online & Keranjang WA",
+        category: "Toko Online & UMKM",
+        price: 650000,
+        badge: "Fitur Lengkap",
+        demoUrl: "https://cerulean-zuccutto-0a9829.netlify.app/",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+        desc: "Katalog toko modern dengan slider banner otomatis, pencarian produk, keranjang belanja tersimpan, dan checkout otomatis ke WA."
+      },
+      {
+        id: 103,
+        name: "PrimeCorp — Company Profile & Jasa",
+        category: "Company Profile",
+        price: 650000,
+        badge: "Profesional",
+        demoUrl: "#katalog",
+        image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
+        desc: "Profil perusahaan elegan untuk klinik, konsultan, kontraktor, atau agensi dengan galeri layanan dan tombol booking cepat."
+      }
+    ];
+
+    const STORAGE_KEY = "marketweb_templates_v1";
+    const BUYER_COUNT_KEY = "marketweb_buyer_count_v1";
+
+    let templates = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || [...DEFAULT_TEMPLATES];
+    let buyerCount = Number(localStorage.getItem(BUYER_COUNT_KEY));
+    if (Number.isNaN(buyerCount) || buyerCount < 1000) {
+      buyerCount = 1000;
+      localStorage.setItem(BUYER_COUNT_KEY, String(buyerCount));
+    }
+
+    let activeCategory = "Semua";
+    let selectedOrderTemplate = null;
+
+    const templateGrid = document.getElementById("templateGrid");
+    const templateCount = document.getElementById("templateCount");
+    const categoryPills = document.querySelectorAll(".cat-pill");
+    const searchTemplateInput = document.getElementById("searchTemplateInput");
+    const toastMsg = document.getElementById("toastMsg");
+    const heroBuyerCount = document.getElementById("heroBuyerCount");
+    const heroProductCount = document.getElementById("heroProductCount");
+    const adminBuyerInput = document.getElementById("adminBuyerInput");
+
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.add("show");
+      setTimeout(() => toastMsg.classList.remove("show"), 2300);
+    }
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function animateStatValue(el, targetValue, suffix = "", duration = 1200) {
+      if (!el) return;
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(targetValue * eased);
+        el.textContent = current.toLocaleString("id-ID") + (progress >= 1 ? suffix : "");
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function renderHeroStats(withAnimation = false) {
+      if (withAnimation) {
+        animateStatValue(heroBuyerCount, buyerCount, "+", 1300);
+        animateStatValue(heroProductCount, templates.length, "", 900);
+      } else {
+        heroBuyerCount.textContent = `${buyerCount.toLocaleString("id-ID")}+`;
+        heroProductCount.textContent = String(templates.length);
+      }
+      if (adminBuyerInput) {
+        adminBuyerInput.value = buyerCount;
+      }
+    }
+
+    function saveBuyerCount(newCount) {
+      buyerCount = Math.max(0, Number(newCount) || 0);
+      localStorage.setItem(BUYER_COUNT_KEY, String(buyerCount));
+      renderHeroStats(false);
+    }
+
+    function saveTemplates() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(templates));
+      renderHeroStats(false);
+      renderTemplates();
+      renderManageList();
+    }
+
+    // 1. RENDER KATALOG TEMPLATE
+    function renderTemplates() {
+      const keyword = searchTemplateInput.value.trim().toLowerCase();
+      const filtered = templates.filter((item) => {
+        const matchCat = activeCategory === "Semua" || item.category === activeCategory;
+        const matchText =
+          !keyword ||
+          item.name.toLowerCase().includes(keyword) ||
+          item.desc.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      templateCount.textContent = `Menampilkan ${filtered.length} template`;
+
+      if (!filtered.length) {
+        templateGrid.innerHTML = `<div class="empty-box"><p>Belum ada template di kategori/pencarian ini.</p></div>`;
+        return;
+      }
+
+      templateGrid.innerHTML = filtered.map((tpl) => `
+        <article class="tpl-card">
+          <div class="tpl-thumb">
+            ${tpl.badge ? `<span class="tpl-badge">${tpl.badge}</span>` : ""}
+            <img src="${tpl.image}" alt="${tpl.name}" loading="lazy" />
+          </div>
+          <div class="tpl-body">
+            <span class="tpl-cat">${tpl.category}</span>
+            <h3>${tpl.name}</h3>
+            <p>${tpl.desc}</p>
+            <div class="tpl-price-row">
+              <div>
+                <small>Mulai dari</small>
+                <strong>${formatRupiah(tpl.price)}</strong>
+              </div>
+              <div class="tpl-actions">
+                <a href="${tpl.demoUrl}" target="_blank" rel="noopener" class="btn-demo">Lihat Demo</a>
+                <button type="button" class="btn-order" onclick="openOrderModal(${tpl.id})">Pesan</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    categoryPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        categoryPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeCategory = pill.dataset.cat;
+        renderTemplates();
+      });
+    });
+
+    searchTemplateInput.addEventListener("input", renderTemplates);
+
+    // 2. KELOLA TEMPLATE (TAMBAH, EDIT & HAPUS BEBAS)
+    const openAdminBtn = document.getElementById("openAdminBtn");
+    const closeAdminBtn = document.getElementById("closeAdminBtn");
+    const adminOverlay = document.getElementById("adminOverlay");
+    const adminModal = document.getElementById("adminModal");
+    const addTemplateForm = document.getElementById("addTemplateForm");
+    const manageTemplateList = document.getElementById("manageTemplateList");
+    const resetDefaultBtn = document.getElementById("resetDefaultBtn");
+    const saveBuyerCountBtn = document.getElementById("saveBuyerCountBtn");
+    const editTemplateIdInput = document.getElementById("editTemplateId");
+    const formModeTitle = document.getElementById("formModeTitle");
+    const submitTemplateBtn = document.getElementById("submitTemplateBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    function resetTemplateForm() {
+      editTemplateIdInput.value = "";
+      formModeTitle.textContent = "+ Tambah Template Baru";
+      submitTemplateBtn.textContent = "Simpan ke Katalog";
+      cancelEditBtn.hidden = true;
+      addTemplateForm.reset();
+    }
+
+    function openAdminModal() {
+      adminOverlay.hidden = false;
+      adminModal.hidden = false;
+      renderHeroStats(false);
+      renderManageList();
+    }
+
+    function closeAdminModal() {
+      adminOverlay.hidden = true;
+      adminModal.hidden = true;
+      resetTemplateForm();
+    }
+
+    openAdminBtn.addEventListener("click", openAdminModal);
+    closeAdminBtn.addEventListener("click", closeAdminModal);
+    adminOverlay.addEventListener("click", closeAdminModal);
+    cancelEditBtn.addEventListener("click", resetTemplateForm);
+
+    saveBuyerCountBtn.addEventListener("click", () => {
+      saveBuyerCount(adminBuyerInput.value);
+      showToast("Angka pembeli di Hero diperbarui!");
+    });
+
+    window.startEditTemplate = function(id) {
+      const tpl = templates.find((item) => item.id === id);
+      if (!tpl) return;
+
+      editTemplateIdInput.value = String(tpl.id);
+      document.getElementById("tplName").value = tpl.name;
+      document.getElementById("tplCategory").value = tpl.category;
+      document.getElementById("tplPrice").value = tpl.price;
+      document.getElementById("tplBadge").value = tpl.badge || "";
+      document.getElementById("tplDemoUrl").value = tpl.demoUrl;
+      document.getElementById("tplImageUrl").value = tpl.image;
+      document.getElementById("tplDesc").value = tpl.desc;
+
+      formModeTitle.textContent = "✎ Edit Template";
+      submitTemplateBtn.textContent = "Update Perubahan";
+      cancelEditBtn.hidden = false;
+      document.getElementById("tplName").focus();
+    };
+
+    addTemplateForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editingId = Number(editTemplateIdInput.value);
+      const payload = {
+        name: document.getElementById("tplName").value.trim(),
+        category: document.getElementById("tplCategory").value,
+        price: Number(document.getElementById("tplPrice").value) || 650000,
+        badge: document.getElementById("tplBadge").value.trim(),
+        demoUrl: document.getElementById("tplDemoUrl").value.trim(),
+        image:
+          document.getElementById("tplImageUrl").value.trim() ||
+          "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+        desc: document.getElementById("tplDesc").value.trim()
+      };
+
+      if (editingId) {
+        templates = templates.map((item) =>
+          item.id === editingId ? { ...item, ...payload } : item
+        );
+        saveTemplates();
+        resetTemplateForm();
+        showToast("Template berhasil diupdate!");
+      } else {
+        templates.unshift({
+          id: Date.now(),
+          ...payload
+        });
+        saveTemplates();
+        resetTemplateForm();
+        showToast("Template baru berhasil ditambahkan!");
+      }
+    });
+
+    window.deleteTemplate = function(id) {
+      if (Number(editTemplateIdInput.value) === id) {
+        resetTemplateForm();
+      }
+      templates = templates.filter((item) => item.id !== id);
+      saveTemplates();
+      showToast("Template dihapus dari katalog");
+    };
+
+    resetDefaultBtn.addEventListener("click", () => {
+      templates = [...DEFAULT_TEMPLATES];
+      saveTemplates();
+      resetTemplateForm();
+      showToast("Katalog dikembalikan ke template bawaan");
+    });
+
+    function renderManageList() {
+      if (!templates.length) {
+        manageTemplateList.innerHTML = `<p class="empty-manage">Semua template telah dihapus. Tambahkan template baru di atas.</p>`;
+        return;
+      }
+
+      manageTemplateList.innerHTML = templates.map((tpl) => `
+        <div class="manage-item">
+          <div class="manage-item-info">
+            <strong>${tpl.name}</strong>
+            <span>${tpl.category} • ${formatRupiah(tpl.price)}</span>
+          </div>
+          <div class="manage-item-actions">
+            <button type="button" class="btn-edit-tpl" onclick="startEditTemplate(${tpl.id})">Edit</button>
+            <button type="button" class="btn-delete-tpl" onclick="deleteTemplate(${tpl.id})">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 3. MODAL PEMESANAN KE WHATSAPP + TAMBAH JUMLAH PEMBELI
+    const orderOverlay = document.getElementById("orderOverlay");
+    const orderModal = document.getElementById("orderModal");
+    const closeOrderBtn = document.getElementById("closeOrderBtn");
+    const selectedTplBox = document.getElementById("selectedTplBox");
+    const orderTemplateForm = document.getElementById("orderTemplateForm");
+    const heroConsultBtn = document.getElementById("heroConsultBtn");
+
+    window.openOrderModal = function(id) {
+      const tpl = templates.find((item) => item.id === id);
+      if (!tpl) return;
+      selectedOrderTemplate = tpl;
+      selectedTplBox.innerHTML = `
+        <span class="tpl-cat">${tpl.category}</span>
+        <h4>${tpl.name}</h4>
+        <strong>Estimasi Paket: ${formatRupiah(tpl.price)}</strong>
+      `;
+      orderOverlay.hidden = false;
+      orderModal.hidden = false;
+    };
+
+    function closeOrderModal() {
+      orderOverlay.hidden = true;
+      orderModal.hidden = true;
+    }
+
+    closeOrderBtn.addEventListener("click", closeOrderModal);
+    orderOverlay.addEventListener("click", closeOrderModal);
+
+    orderTemplateForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!selectedOrderTemplate) return;
+
+      const nama = document.getElementById("clientName").value.trim();
+      const usaha = document.getElementById("clientBrand").value.trim();
+      const catatan = document.getElementById("clientNote").value.trim() || "-";
+
+      // Tambah angka pembeli setiap ada yang memesan
+      saveBuyerCount(buyerCount + 1);
+
+      const pesan =
+        `Halo *MarketWeb Studio*, saya tertarik memesan pembuatan website:\n\n` +
+        `• *Template Pilihan:* ${selectedOrderTemplate.name}\n` +
+        `• *Kategori:* ${selectedOrderTemplate.category}\n` +
+        `• *Estimasi Paket:* ${formatRupiah(selectedOrderTemplate.price)}\n\n` +
+        `*Data Pemesan:*\n` +
+        `• Nama: ${nama}\n` +
+        `• Nama Usaha: ${usaha}\n` +
+        `• Catatan: ${catatan}\n\n` +
+        `Mohon info langkah selanjutnya ya, terima kasih!`;
+
+      window.open(`https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesan)}`, "_blank");
+      orderTemplateForm.reset();
+      closeOrderModal();
+    });
+
+    heroConsultBtn.addEventListener("click", () => {
+      const pesan = `Halo *MarketWeb Studio*, saya ingin konsultasi pembuatan website untuk usaha saya.`;
+      window.open(`https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesan)}`, "_blank");
+    });
+
+    // 4. BURGER MENU & SMOOTH SCROLL
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      burgerBtn.classList.toggle("active", isOpen);
+      burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          navMenu.classList.remove("open");
+          burgerBtn.classList.remove("active");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    renderTemplates();
+    renderHeroStats(true);
+  </script>
+</body>
+</html>

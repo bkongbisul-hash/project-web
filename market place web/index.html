@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeyDev Studios - Jasa Pembuatan Website Profesional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">HeyDev <span>Studios</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><button onclick="switchPage('home', this)" class="active">Home</button></li>
+            <li><button onclick="switchPage('about', this)">About</button></li>
+            <li><button onclick="switchPage('steps', this)">Cara Pesan</button></li>
+            <li><button onclick="switchPage('products', this)">Website Produk</button></li>
+            <li><button onclick="switchPage('pricing', this)">Paket & Price</button></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- CONTAINER SLIDE PAGE -->
+    <div class="main-container">
+        
+        <!-- 1. HOME PAGE (FULL SCREEN AUTO-SLIDE) -->
+        <section id="home" class="page active home-page">
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(15, 41, 74, 0.72), rgba(37, 99, 235, 0.55)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80');"></div>
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(15, 41, 74, 0.72), rgba(37, 99, 235, 0.55)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80');"></div>
+                <div class="hero-slide" style="background-image: linear-gradient(rgba(15, 41, 74, 0.72), rgba(37, 99, 235, 0.55)), url('https://images.unsplash.com/photo-1556740772-1a741367b93e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDE%3D');"></div>
+            </div>
+
+            <div class="home-overlay-content">
+                <h1>Bikin Website Kilat & Profesional untuk Bisnismu</h1>
+                <p>Solusi digital modern untuk Kafe, UMKM, dan Company Profile. Jadikan bisnis anda dipercaya dan profesional!</p>
+                <div class="home-cta">
+                    <button class="btn-contrast" onclick="goToSection('products', 3)">Lihat Katalog Web</button>
+                    <button class="btn-outline" onclick="goToSection('pricing', 4)">Cek Harga Paket</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT PAGE -->
+        <section id="about" class="page">
+            <div class="section-wrapper">
+                <h2>Tentang HeyDev Studios</h2>
+                <p class="subtitle">Partner digital terpercaya untuk UMKM dan bisnis lokal.</p>
+                <div class="about-box">
+                    <p><strong>HeyDev Studios</strong> hadir untuk membantu pelaku usaha, kafe, dan perusahaan rintisan memiliki website resmi yang cepat, ringan, dan elegan tanpa harus pusing.</p>
+                    <p>Dengan arsitektur website statis modern, website Anda dijamin anti-lemot, aman, dan langsung terhubung ke WhatsApp bisnis untuk mempercepat transaksi pelanggan dan memudahkan pelanggan untuk percaya kepada bisnis anda.</p>
+                    <p>Kami melayani pembuatan web kafe, gym, company profile, ekspor-impor, perternakan dll dengan harga yang terjangkau dengan durasi waktu pembuatan cepat dan maksimal.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. STEP BY STEP PEMESANAN (SEBELUM KATALOG) -->
+        <section id="steps" class="page">
+            <div class="section-wrapper">
+                <h2>Cara Pemesanan (Step-by-Step)</h2>
+                <p class="subtitle">Proses cepat dan anti ribet, website siap online dalam 1 hari kerja.</p>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Pilih Template & Paket</h3>
+                        <p>Buka menu Website Produk, cek Demo Live-nya, lalu pilih paket yang sesuai kebutuhan usahamu.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Konsultasi via WhatsApp</h3>
+                        <p>Klik tombol Beli untuk terhubung ke WA kami. Kirimkan nama usaha, foto produk/menu, dan nomor kontak.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Proses Pembuatan</h3>
+                        <p>Tim kami langsung merakit website dan menyesuaikan desain dengan identitas bisnismu.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Website Online!</h3>
+                        <p>Link website (atau domain .com) dan QR Code siap digunakan untuk promosi dan terima orderan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. WEBSITE PRODUK (KATALOG DENGAN GAMBAR & DEMO NETLIFY) -->
+        <section id="products" class="page">
+            <div class="section-wrapper">
+                <h2>Katalog Website Produk</h2>
+                <p class="subtitle">Coba langsung tampilan aslinya lewat tombol Demo Live sebelum memesan.</p>
+                
+                <div class="products-grid">
+                    <!-- Produk 1 -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=80" alt="Template Kafe & Menu QR">
+                        <div class="product-info">
+                            <h3>GYM WEB PROFILE & MEMBER REGISTER</h3>
+                            <p>Memudahkan usaha GYM anda dalam memperoleh member baru. meningkatkan kepercayaan member baru, Dengan visual yang profesional dan terpercaya..</p>
+                            <div class="product-actions">
+                                <a href="https://stellular-pixie-8cf2c3.netlify.app/" target="_blank" class="btn-demo">Demo Live</a>
+                                <a href="https://wa.me/628139171636?text=Halo%20HeyDev,%20saya%20mau%20pesan%20Template%20Kafe%20%26%20Menu%20QR" target="_blank" class="btn-buy">Pesan (WA)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produk 2 -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80" alt="Template Katalog UMKM">
+                        <div class="product-info">
+                            <h3>Farm Company</h3>
+                            <p>Membangun usaha anda dikenal dunia. Membantu para klien dalam mencari produk yang anda jual. Bisnis menjadi profesional dengan ketalog produk pertanian/peternakan yang anda jual.</p>
+                            <div class="product-actions">
+                                <a href="https://ubiquitous-klepon-215506.netlify.app/" target="_blank" class="btn-demo">Demo Live</a>
+                                <a href="https://wa.me/628139171636?text=Halo%20HeyDev,%20saya%20mau%20pesan%20Template%20Katalog%20UMKM" target="_blank" class="btn-buy">Pesan (WA)</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produk 3 -->
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Template Company Profile">
+                        <div class="product-info">
+                            <h3>Cafe and Resto</h3>
+                            <p>Web ini memberikan bisnis kafe anda rasa premium dan kemudahan bagi customer anda. Meningkatkan profil kafe anda.</p>
+                            <div class="product-actions">
+                                <a href="https://rad-praline-d6afdb.netlify.app/" target="_blank" class="btn-demo">Demo Live</a>
+                                <a href="https://wa.me/628139171636?text=Halo%20HeyDev,%20saya%20mau%20pesan%20Template%20Company%20Profile" target="_blank" class="btn-buy">Pesan (WA)</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PAKET & PRICE -->
+        <section id="pricing" class="page">
+            <div class="section-wrapper">
+                <h2>Paket & Harga</h2>
+                <p class="subtitle">Pilih paket yang paling pas dengan anggaran dan target bisnismu.</p>
+
+                <div class="pricing-grid">
+                    <!-- Paket UMKM -->
+                    <div class="price-card">
+                        <h3>Paket UMKM</h3>
+                        <div class="price">Rp 450.000</div>
+                        <ul>
+                            <li>✓ Template Katalog Siap Pakai</li>
+                            <li>✓ Hosting Gratis (.netlify.app)</li>
+                            <li>✓ Tombol Pesan ke WhatsApp</li>
+
+                        </ul>
+                        <a href="https://wa.me/628139171636?text=Halo%20HeyDev,%20saya%20mau%20pesan%20Paket%20UMKM" target="_blank" class="btn-order">Pilih Paket</a>
+                    </div>
+
+                    <!-- Paket Premium -->
+                    <div class="price-card featured">
+                        <div class="badge-popular">Paling Laris</div>
+                        <h3>Paket Premium</h3>
+                        <div class="price">Rp 850.000</div>
+                        <ul>
+                            <li>✓ Semua Fitur Paket UMKM</li>
+                            <li>✓ Gratis Domain .com (1 Tahun)</li>
+                            <li>✓ Terdaftar di Pencarian Google</li>
+                            <li>✓ Revisi Desain</li>
+                            <li>✓ Gratis maintenance web 4 bulan</li>
+                        </ul>
+                        <a href="https://wa.me/628139171636?text=Halo%20HeyDev,%20saya%20mau%20pesan%20Paket%20Premium" target="_blank" class="btn-order btn-contrast-full">Pilih Paket</a>
+                    </div>
+
+                    <!-- Paket Premium+ -->
+                    <div class="price-card">
+                        <h3>Paket Premium+</h3>
+                        <div class="price">Rp 1.350.000</div>
+                        <ul>
+                            <li>✓ Custom Desain Sesuai Request</li>
+                            <li>✓ Domain .com / .id Resmi</li>
+                            <li>✓ Optimasi SEO Google Lanjutan</li>
+                            <li>✓ Gratis maintenance web 6 bulan</li>
+                        </ul>
+                        <a href="https://wa.me/628139171636?text=Halo%20HeyDev,%20saya%20mau%20pesan%20Paket%20Premium%2B" target="_blank" class="btn-order">Pilih Paket</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Navigasi Slide Page
+        function switchPage(pageId, btnElement) {
+            const pages = document.querySelectorAll('.page');
+            const navButtons = document.querySelectorAll('.nav-links button');
+
+            pages.forEach(page => page.classList.remove('active'));
+            navButtons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+
+            // Tutup burger menu di HP setelah klik
+            document.getElementById('navLinks').classList.remove('open');
+        }
+
+        // Helper tombol CTA dari halaman Home
+        function goToSection(pageId, navIndex) {
+            const navButtons = document.querySelectorAll('.nav-links button');
+            switchPage(pageId, navButtons[navIndex]);
+        }
+
+        // Burger Menu Toggle (HP)
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // Auto-Slide Banner Home Full Layar
+        let currentSlide = 0;
+        const heroSlider = document.getElementById('heroSlider');
+        const totalSlides = 3;
+
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            heroSlider.style.transform = `translateX(-${currentSlide * 33.3333}%)`;
+        }, 4000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Market Web - Katalog Kafe</title>
+  <!-- Menghubungkan ke file CSS terpisah -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER & TOMBOL BURGER -->
+  <header>
+    <div class="brand-box">
+      <img src="mw.png" alt="logo market web" class="brand-logo">
+      <a href="#home" class="brand-name">Market Web</a>
+    </div>
+    
+    <button class="burger-btn" id="burgerBtn" aria-label="Buka Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#best-seller" class="nav-link">Best Seller</a>
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HOME (Background gambar diatur di style.css bagian .hero) -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="badge">Coffee & Space</span>
+        <h1>Market Web</h1>
+        <p>Nikmati racikan kopi terbaik dan suasana hangat untuk setiap cerita dan produktivitasmu.</p>
+        <a href="#best-seller" class="btn-cta">Jelajahi Menu</a>
+      </div>
+    </section>
+    <!-- 4. ABOUT -->
+    <section id="about">
+      <div class="section-header">
+        <h2>About Market Web</h2>
+        <p>Cerita di balik setiap cangkir kami</p>
+      </div>
+
+      <div class="about-container">
+        <!-- Ganti src dengan foto suasana kafe kamu -->
+        <img class="about-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Suasana Kafe Dual Stage">
+        <div class="about-text">
+          <p>
+            <strong>Market web</strong> hadir sebagai ruang nyaman bagi penikmat kopi, pekerja kreatif, dan tempat berkumpul santai.
+          </p>
+          <p>
+            Kami menggabungkan biji kopi lokal berkualitas dengan penyeduhan presisi untuk menghadirkan pengalaman rasa yang konsisten di setiap tegukan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2. BEST SELLER -->
+    <section id="best-seller">
+      <div class="section-header">
+        <h2>Best Seller</h2>
+        <p>Menu paling favorit pilihan pelanggan kami</p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Item 1 -->
+        <div class="card">
+          <div class="card-img-wrapper">
+            <span class="tag-fav">★ Favorit</span>
+            <!-- Ganti src dengan lokasi file gambar kamu, misal: "images/signature-latte.jpg" -->
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Dual Stage Signature Latte">
+          </div>
+          <div class="card-body">
+            <h3>Market Web Signature Latte</h3>
+            <p>Espresso house blend dengan susu creamy dan gula aren organik pilihan.</p>
+            <div class="card-footer">
+              <span class="price">Rp 25.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="card">
+          <div class="card-img-wrapper">
+            <span class="tag-fav">★ Favorit</span>
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Caramel Macchiato Cold">
+          </div>
+          <div class="card-body">
+            <h3>Caramel Macchiato Cold</h3>
+            <p>Espresso dingin dengan sirup karamel lembut dan lapisan foam susu.</p>
+            <div class="card-footer">
+              <span class="price">Rp 28.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU -->
+    <section id="menu">
+      <div class="section-header">
+        <h2>Daftar Menu</h2>
+        <p>Pilihan minuman segar & camilan pendamping</p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- Menu 1 -->
+        <div class="card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Americano">
+          </div>
+          <div class="card-body">
+            <h3>Americano (Hot / Ice)</h3>
+            <p>100% biji kopi Arabika pilihan dengan karakter rasa bersih dan segar.</p>
+            <div class="card-footer">
+              <span class="price">Rp 20.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu 2 -->
+        <div class="card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" alt="Matcha Latte">
+          </div>
+          <div class="card-body">
+            <h3>Matcha Latte</h3>
+            <p>Bubuk matcha autentik berpadu harmonis dengan susu segar pilihan.</p>
+            <div class="card-footer">
+              <span class="price">Rp 26.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu 3 -->
+        <div class="card">
+          <div class="card-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Butter Croissant">
+          </div>
+          <div class="card-body">
+            <h3>Butter Croissant</h3>
+            <p>Pastry renyah di luar dan lembut berlapis di dalam, dipanggang segar.</p>
+            <div class="card-footer">
+              <span class="price">Rp 22.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact Us</h2>
+        <p>Kunjungi lokasi kami atau pesan langsung</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-item">
+          <strong>📍 Alamat</strong>
+          <span>Jl. Contoh Alamat Kafe No. 12, Kota Kamu</span>
+        </div>
+        <div class="contact-item">
+          <strong>⏰ Jam Buka</strong>
+          <span>Setiap Hari: 08.00 - 22.00 WIB</span>
+        </div>
+        <div class="contact-item">
+          <strong>📱 Instagram</strong>
+          <span>@dualstage.cafe</span>
+        </div>
+
+        <a href="https://wa.me/6281234567890?text=Halo%20Dual%20Stage,%20saya%20mau%20pesan%20menu" target="_blank" class="btn-wa">
+          Chat / Pesan via WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Market Web Cafe. All Rights Reserved.
+  </footer>
+
+  <!-- JAVASCRIPT TOMBOL BURGER -->
+  <script>
+    const burgerBtn = document.getElementById('burgerBtn');
+    const navMenu = document.getElementById('navMenu');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    burgerBtn.addEventListener('click', () => {
+      burgerBtn.classList.toggle('active');
+      navMenu.classList.toggle('show');
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        burgerBtn.classList.remove('active');
+        navMenu.classList.remove('show');
+      });
+    });
+  </script>
+
+</body>
+</html>

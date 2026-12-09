@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendPulse — Marketplace Produk Kekinian & Statistik Tren</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- NAVBAR: Full menu di laptop, Burger menu di HP -->
+  <header class="navbar">
+    <a href="#home" class="brand nav-link">
+      <span class="brand-dot"></span>
+      <span>TrendPulse</span>
+    </a>
+
+    <button class="burger-btn" id="burgerBtn" aria-label="Buka atau tutup menu navigasi" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-menu" id="navMenu">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#katalog" class="nav-link">Katalog</a>
+      <a href="#statistik" class="nav-link">Statistik Tren</a>
+      <a href="#tentang" class="nav-link">Tentang</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- BAGIAN 1: HOME (Iklan foto bergulir otomatis ke samping di paling atas + Pencarian) -->
+    <section id="home" class="home-section">
+      <div class="slider-wrapper" id="bannerSlider">
+        <div class="slider-track" id="sliderTrack">
+          {% for banner in banners %}
+          <article class="slide" style="background-image: linear-gradient(95deg, rgba(11, 37, 69, 0.90) 0%, rgba(14, 116, 144, 0.68) 100%), url('{{ banner.image }}');">
+            <div class="slide-content">
+              <span class="slide-badge">{{ banner.badge }}</span>
+              <h1>{{ banner.title }}</h1>
+              <p>{{ banner.subtitle }}</p>
+              <a href="{{ banner.target }}" class="btn-primary nav-link">Lihat Sekarang</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <button class="slider-arrow prev" id="prevSlide" aria-label="Iklan sebelumnya">&#10094;</button>
+        <button class="slider-arrow next" id="nextSlide" aria-label="Iklan berikutnya">&#10095;</button>
+
+        <div class="slider-dots" id="sliderDots">
+          {% for banner in banners %}
+          <button class="dot {% if loop.first %}active{% endif %}" data-index="{{ loop.index0 }}" aria-label="Slide {{ loop.index }}"></button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Bar Pencarian Produk & Filter Kategori -->
+      <div class="search-box-container">
+        <form class="search-bar" id="searchForm">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari produk kekinian (misal: pixel, cargo, tumbler, lip tint)..."
+            autocomplete="off"
+          />
+          <select id="categorySelect" aria-label="Filter kategori produk">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Fashion & Streetwear">Fashion & Streetwear</option>
+            <option value="Aksesori Kekinian">Aksesori Kekinian</option>
+            <option value="Lifestyle & Drinkware">Lifestyle & Drinkware</option>
+            <option value="Beauty & Care">Beauty & Care</option>
+            <option value="Creator & Tech Gear">Creator & Tech Gear</option>
+          </select>
+          <button type="submit" class="btn-search">Cari</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- BAGIAN 2: KATALOG PRODUK KEKINIAN -->
+    <section id="katalog" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Produk Kekinian</span>
+          <h2>Kurasi Produk Trending</h2>
+        </div>
+        <span class="result-count" id="resultCount">Menampilkan {{ products|length }} produk</span>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        {% for p in products %}
+        <article class="product-card">
+          <div class="product-thumb">
+            <span class="trend-pill">Tren {{ p.trend_score }}%</span>
+            <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span class="cat-tag">{{ p.category }}</span>
+              <span class="origin-tag">{{ p.country }}</span>
+            </div>
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.desc }}</p>
+            <div class="product-footer">
+              <strong class="price">Rp {{ "{:,.0f}".format(p.price).replace(",", ".") }}</strong>
+              <button type="button" class="btn-cart" onclick="tambahKeranjang('{{ p.name }}')">+ Keranjang</button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- BAGIAN 3: DATA STATISTIK TREN PRODUK LINTAS NEGARA (FOKUS INDONESIA) -->
+    <section id="statistik" class="section-block alt-bg">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Riset & Data Tren</span>
+          <h2>Statistik Tren Produk per Negara</h2>
+        </div>
+      </div>
+
+      <div class="country-tabs" id="countryTabs">
+        {% for country in countries %}
+        <button
+          type="button"
+          class="country-tab {% if country == 'Indonesia' %}active{% endif %}"
+          data-country="{{ country }}"
+        >
+          {{ country }}
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="stats-panel" id="statsPanel">
+        <!-- Diisi otomatis oleh JavaScript berdasarkan data dari app.py -->
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: TENTANG STARTUP -->
+    <section id="tentang" class="section-block">
+      <div class="about-card">
+        <span class="eyebrow">Tentang TrendPulse</span>
+        <h2>Menghubungkan Produk Viral dengan Data Tren</h2>
+        <p>
+          TrendPulse dirancang sebagai fondasi <em>marketplace</em> produk kekinian yang memadukan etalase produk cepat cari dengan pemantauan kategori tren di berbagai negara—dengan fokus utama pada pasar Indonesia.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>TrendPulse Startup Catalog • Dibangun dengan HTML, CSS & Python (Flask)</p>
+  </footer>
+
+  <!-- Data statistik dari Python untuk interaksi instan di halaman -->
+  <script id="trendStatsData" type="application/json">
+    {{ trend_stats | tojson }}
+  </script>
+
+  <script>
+    // 1. Burger menu + smooth scroll halus ke section tujuan
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      burgerBtn.classList.toggle("active", isOpen);
+      burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          const targetEl = document.querySelector(href);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          navMenu.classList.remove("open");
+          burgerBtn.classList.remove("active");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    // 2. Banner iklan bergulir otomatis ke samping
+    const sliderTrack = document.getElementById("sliderTrack");
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+      });
+    }
+
+    let autoSlideTimer = setInterval(() => {
+      goToSlide(currentSlide + 1);
+    }, 4500);
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 4500);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      goToSlide(currentSlide + 1);
+      resetAutoSlide();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      goToSlide(currentSlide - 1);
+      resetAutoSlide();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.index));
+        resetAutoSlide();
+      });
+    });
+
+    // 3. Pencarian produk terhubung ke endpoint Python (/api/products)
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const productGrid = document.getElementById("productGrid");
+    const resultCount = document.getElementById("resultCount");
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function renderProducts(items) {
+      resultCount.textContent = `Menampilkan ${items.length} produk`;
+      if (!items.length) {
+        productGrid.innerHTML = `
+          <div class="empty-state">
+            <p>Produk tidak ditemukan untuk kata kunci tersebut.</p>
+          </div>
+        `;
+        return;
+      }
+
+      productGrid.innerHTML = items
+        .map(
+          (p) => `
+          <article class="product-card">
+            <div class="product-thumb">
+              <span class="trend-pill">Tren ${p.trend_score}%</span>
+              <img src="${p.image}" alt="${p.name}" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <div class="product-meta">
+                <span class="cat-tag">${p.category}</span>
+                <span class="origin-tag">${p.country}</span>
+              </div>
+              <h3>${p.name}</h3>
+              <p>${p.desc}</p>
+              <div class="product-footer">
+                <strong class="price">${formatRupiah(p.price)}</strong>
+                <button type="button" class="btn-cart" onclick="tambahKeranjang('${p.name.replace(/'/g, "\\'")}')">+ Keranjang</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    async function fetchFilteredProducts() {
+      const q = encodeURIComponent(searchInput.value.trim());
+      const category = encodeURIComponent(categorySelect.value);
+      const res = await fetch(`/api/products?q=${q}&category=${category}`);
+      const data = await res.json();
+      renderProducts(data.products || []);
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      fetchFilteredProducts();
+      document.getElementById("katalog").scrollIntoView({ behavior: "smooth" });
+    });
+
+    categorySelect.addEventListener("change", fetchFilteredProducts);
+
+    function tambahKeranjang(namaProduk) {
+      alert(`"${namaProduk}" ditambahkan ke daftar minat/keranjang kamu.`);
+    }
+
+    // 4. Statistik tren per negara (default: Indonesia)
+    const trendStats = JSON.parse(document.getElementById("trendStatsData").textContent);
+    const countryTabs = document.querySelectorAll(".country-tab");
+    const statsPanel = document.getElementById("statsPanel");
+
+    function renderCountryStats(countryName) {
+      const data = trendStats[countryName];
+      if (!data) return;
+
+      const barsHtml = data.categories
+        .map(
+          (cat) => `
+          <div class="stat-row">
+            <div class="stat-label-group">
+              <span>${cat.label}</span>
+              <strong>${cat.percent}%</strong>
+            </div>
+            <div class="stat-track">
+              <div class="stat-fill" style="width: ${cat.percent}%;"></div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      const topListHtml = data.top_items.map((item) => `<li>${item}</li>`).join("");
+
+      statsPanel.innerHTML = `
+        <div class="stats-grid">
+          <div class="stats-bars">
+            <h3>Indeks Minat Kategori — ${countryName}</h3>
+            <p class="stats-note">${data.highlight}</p>
+            ${barsHtml}
+          </div>
+          <div class="stats-highlights">
+            <h3>Kata Kunci & Item Menonjol</h3>
+            <ul class="top-trend-list">
+              ${topListHtml}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    countryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        countryTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderCountryStats(tab.dataset.country);
+      });
+    });
+
+    renderCountryStats("Indonesia");
+  </script>
+</body>
+</html>

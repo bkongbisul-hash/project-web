@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendPulse — Marketplace Produk Kekinian & Statistik Tren</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#home" class="brand nav-link">
+      <span class="brand-dot"></span>
+      <span>TrendPulse</span>
+    </a>
+
+    <div class="nav-right">
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#katalog" class="nav-link">Katalog</a>
+        <a href="#statistik" class="nav-link">Statistik Tren</a>
+        <a href="#tentang" class="nav-link">Tentang</a>
+      </nav>
+
+      <!-- Tombol Keranjang di Navbar (Selalu terlihat di HP & Laptop) -->
+      <button type="button" class="cart-nav-btn" id="openCartBtn" aria-label="Buka keranjang belanja">
+        🛒 <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+
+      <!-- Tombol Burger (Hanya muncul di HP) -->
+      <button class="burger-btn" id="burgerBtn" aria-label="Buka atau tutup menu navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME: BANNER BERGULIR OTOMATIS + PENCARIAN -->
+    <section id="home" class="home-section">
+      <div class="slider-wrapper" id="bannerSlider">
+        <div class="slider-track" id="sliderTrack">
+          <article class="slide" style="background-image: linear-gradient(95deg, rgba(11, 37, 69, 0.90) 0%, rgba(14, 116, 144, 0.68) 100%), url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1200&q=80');">
+            <div class="slide-content">
+              <span class="slide-badge">Trending #1 Indonesia</span>
+              <h1>Pixel & Oversized Streetwear Drop</h1>
+              <p>Kaos boxy/oversized, aksesori retro & item viral pilihan anak muda.</p>
+              <a href="#katalog" class="btn-primary nav-link">Belanja Sekarang</a>
+            </div>
+          </article>
+
+          <article class="slide" style="background-image: linear-gradient(95deg, rgba(11, 37, 69, 0.90) 0%, rgba(14, 116, 144, 0.68) 100%), url('https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1200&q=80');">
+            <div class="slide-content">
+              <span class="slide-badge">Style & Accessories</span>
+              <h1>Bag Charm, Keyring & Tumbler Estetik</h1>
+              <p>Detail kecil yang bikin tampilan harian makin stand out.</p>
+              <a href="#katalog" class="btn-primary nav-link">Lihat Katalog</a>
+            </div>
+          </article>
+
+          <article class="slide" style="background-image: linear-gradient(95deg, rgba(11, 37, 69, 0.90) 0%, rgba(14, 116, 144, 0.68) 100%), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80');">
+            <div class="slide-content">
+              <span class="slide-badge">Market Insights</span>
+              <h1>Pantau Statistik Tren Global & Indonesia</h1>
+              <p>Cek kategori paling naik daun di Indonesia dan berbagai negara.</p>
+              <a href="#statistik" class="btn-primary nav-link">Cek Statistik</a>
+            </div>
+          </article>
+        </div>
+
+        <button class="slider-arrow prev" id="prevSlide" aria-label="Iklan sebelumnya">&#10094;</button>
+        <button class="slider-arrow next" id="nextSlide" aria-label="Iklan berikutnya">&#10095;</button>
+
+        <div class="slider-dots" id="sliderDots">
+          <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+          <button class="dot" data-index="1" aria-label="Slide 2"></button>
+          <button class="dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <div class="search-box-container">
+        <form class="search-bar" id="searchForm">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari produk kekinian (misal: pixel, cargo, tumbler, lip tint)..."
+            autocomplete="off"
+          />
+          <select id="categorySelect" aria-label="Filter kategori produk">
+            <option value="Semua">Semua Kategori</option>
+            <option value="Fashion & Streetwear">Fashion & Streetwear</option>
+            <option value="Aksesori Kekinian">Aksesori Kekinian</option>
+            <option value="Lifestyle & Drinkware">Lifestyle & Drinkware</option>
+            <option value="Beauty & Care">Beauty & Care</option>
+            <option value="Creator & Tech Gear">Creator & Tech Gear</option>
+          </select>
+          <button type="submit" class="btn-search">Cari</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. KATALOG PRODUK -->
+    <section id="katalog" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Produk Kekinian</span>
+          <h2>Kurasi Produk Trending</h2>
+        </div>
+        <span class="result-count" id="resultCount">Menampilkan 6 produk</span>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- 3. STATISTIK TREN LINTAS NEGARA (DEFAULT: INDONESIA) -->
+    <section id="statistik" class="section-block alt-bg">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Riset & Data Tren</span>
+          <h2>Statistik Tren Produk per Negara</h2>
+        </div>
+      </div>
+
+      <div class="country-tabs" id="countryTabs">
+        <button type="button" class="country-tab active" data-country="Indonesia">Indonesia</button>
+        <button type="button" class="country-tab" data-country="Korea Selatan">Korea Selatan</button>
+        <button type="button" class="country-tab" data-country="Jepang">Jepang</button>
+        <button type="button" class="country-tab" data-country="Amerika Serikat">Amerika Serikat</button>
+      </div>
+
+      <div class="stats-panel" id="statsPanel"></div>
+    </section>
+
+    <!-- 4. TENTANG -->
+    <section id="tentang" class="section-block">
+      <div class="about-card">
+        <span class="eyebrow">Tentang TrendPulse</span>
+        <h2>Menghubungkan Produk Viral dengan Data Tren</h2>
+        <p>
+          TrendPulse memadukan etalase produk kekinian yang mudah dicari dengan pemantauan kategori tren di berbagai negara—dengan fokus utama pada pasar Indonesia serta pemesanan langsung ke WhatsApp tanpa potongan platform.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>TrendPulse Startup Catalog • Langsung Pesan via WhatsApp</p>
+  </footer>
+
+  <!-- TOMBOL KERANJANG MELAYANG DI BAWAH (MUNCUL SAAT ADA BARANG) -->
+  <button type="button" class="floating-cart-bar" id="floatingCartBar" hidden>
+    <span id="floatingCartText">🛒 0 Item • Rp 0</span>
+    <strong>Lihat & Checkout →</strong>
+  </button>
+
+  <!-- PANEL DRAWER KERANJANG & FORM PEMBELIAN (CHECKOUT KE WHATSAPP) -->
+  <div class="cart-overlay" id="cartOverlay" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-drawer-head">
+      <h3>🛒 Keranjang Belanja</h3>
+      <button type="button" class="close-cart-btn" id="closeCartBtn" aria-label="Tutup keranjang">✕</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Daftar barang di keranjang dirender lewat JS -->
+    </div>
+
+    <div class="cart-checkout-box" id="cartCheckoutBox">
+      <div class="cart-total-row">
+        <span>Total Pembayaran</span>
+        <strong id="cartTotalPrice">Rp 0</strong>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <label>
+          <span>Nama Pembeli *</span>
+          <input type="text" id="buyerName" placeholder="Masukkan nama lengkap" required />
+        </label>
+
+        <label>
+          <span>Alamat Pengiriman / Kota *</span>
+          <textarea id="buyerAddress" rows="2" placeholder="Contoh: Jl. Soekarno Hatta No. 10, Malang" required></textarea>
+        </label>
+
+        <div class="form-row-2">
+          <label>
+            <span>Metode Bayar</span>
+            <select id="paymentMethod">
+              <option value="Transfer Bank">Transfer Bank</option>
+              <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
+              <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Catatan (Ukuran/Warna)</span>
+            <input type="text" id="buyerNote" placeholder="Misal: Size L, Warna Hitam" />
+          </label>
+        </div>
+
+        <button type="submit" class="btn-checkout-wa">
+          Beli Sekarang via WhatsApp
+        </button>
+        <button type="button" class="btn-clear-cart" id="clearCartBtn">
+          Kosongkan Keranjang
+        </button>
+      </form>
+    </div>
+  </aside>
+
+ 
+  <div class="toast" id="toastMsg">Produk ditambahkan ke keranjang</div>
+
+  <script>
+   
+    const NOMOR_WA_ADMIN = "6285607938514";
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Pixel Apple Boxy Tee",
+        category: "Fashion & Streetwear",
+        country: "Indonesia",
+        price: 95000,
+        trend_score: 96,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+        desc: "Kaos potongan boxy fit bahan tebal dengan aksen pixel art minimalis."
+      },
+      {
+        id: 2,
+        name: "Bag Charm & Keyring Playful",
+        category: "Aksesori Kekinian",
+        country: "Korea Selatan",
+        price: 45000,
+        trend_score: 92,
+        image: "https://unsplash.com/photos/macrame-keychains-on-display-board-HyD_uunMb8M",
+        desc: "Gantungan charm & manik bergaya playful untuk tas, pouch, atau case HP."
+      },
+      {
+        id: 3,
+        name: "Insulated Tumbler Matte 800ml",
+        category: "Lifestyle & Drinkware",
+        country: "Amerika Serikat",
+        price: 129000,
+        trend_score: 89,
+        image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=80",
+        desc: "Botol minum tahan suhu dengan warna pastel & netral untuk aktivitas harian."
+      },
+      {
+        id: 4,
+        name: "Mini Clip Mic & Desk Light",
+        category: "Creator & Tech Gear",
+        country: "Jepang",
+        price: 165000,
+        trend_score: 87,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=700&q=80",
+        desc: "Perlengkapan ringkas untuk bikin konten video & setup meja kerja."
+      },
+      {
+        id: 5,
+        name: "Vintage Cargo Loose Pants",
+        category: "Fashion & Streetwear",
+        country: "Indonesia",
+        price: 159000,
+        trend_score: 94,
+        image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=700&q=80",
+        desc: "Celana kargo potongan longgar bergaya kasual-retro yang nyaman dipakai."
+      },
+      {
+        id: 6,
+        name: "Daily Glow Lip & Skin Tint",
+        category: "Beauty & Care",
+        country: "Indonesia",
+        price: 68000,
+        trend_score: 95,
+        image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80",
+        desc: "Produk perawatan & riasan ringkas yang banyak dicari untuk tampilan natural."
+      }
+    ];
+
+    const TREND_STATS = {
+      "Indonesia": {
+        highlight: "Fashion kasual/oversized, beauty/skincare, dan aksesori kreatif mencatat minat tinggi di pasar digital Indonesia.",
+        categories: [
+          { label: "Fashion & Streetwear", percent: 94 },
+          { label: "Skincare & Beauty", percent: 91 },
+          { label: "Aksesori & Lifestyle", percent: 84 },
+          { label: "Creator & Tech Gear", percent: 76 }
+        ],
+        top_items: [
+          "Kaos Oversized & Boxy Fit",
+          "Skincare & Lip Tint Harian",
+          "Tumbler & Aksesori Tas"
+        ]
+      },
+      "Korea Selatan": {
+        highlight: "Gaya playful, bag charm/keyring, dan item personalisasi sering menjadi rujukan tren anak muda.",
+        categories: [
+          { label: "Aksesori & Bag Charm", percent: 93 },
+          { label: "Beauty & Lip Care", percent: 89 },
+          { label: "Fashion & Streetwear", percent: 85 },
+          { label: "Creator & Tech Gear", percent: 80 }
+        ],
+        top_items: [
+          "Keyring & Charm Personalisasi",
+          "Lip Gloss & Cushion Ringkas",
+          "Outfit Layering Kasual"
+        ]
+      },
+      "Jepang": {
+        highlight: "Produk fungsional ringkas, estetika retro/minimalis, dan perlengkapan harian berkualitas tinggi menonjol.",
+        categories: [
+          { label: "Creator & Tech Gear", percent: 88 },
+          { label: "Aksesori & Lifestyle", percent: 86 },
+          { label: "Fashion & Streetwear", percent: 82 },
+          { label: "Skincare & Beauty", percent: 79 }
+        ],
+        top_items: [
+          "Gadget Ringkas & Desk Setup",
+          "Item Retro & Minimalis",
+          "Produk Harian Fungsional"
+        ]
+      },
+      "Amerika Serikat": {
+        highlight: "Comfort wear, drinkware/tumbler harian, dan produk kreatif berbasis konten video sangat aktif bergerak.",
+        categories: [
+          { label: "Aksesori & Lifestyle", percent: 90 },
+          { label: "Fashion & Streetwear", percent: 87 },
+          { label: "Creator & Tech Gear", percent: 85 },
+          { label: "Skincare & Beauty", percent: 81 }
+        ],
+        top_items: [
+          "Tumbler & Botol Minum Harian",
+          "Comfort & Oversized Wear",
+          "Perlengkapan Konten Kreator"
+        ]
+      }
+    };
+
+    // ==========================================
+    // 1. BURGER MENU & SMOOTH SCROLL
+    // ==========================================
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      burgerBtn.classList.toggle("active", isOpen);
+      burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          const targetEl = document.querySelector(href);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          navMenu.classList.remove("open");
+          burgerBtn.classList.remove("active");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    // ==========================================
+    // 2. BANNER BERGULIR OTOMATIS KE SAMPING
+    // ==========================================
+    const sliderTrack = document.getElementById("sliderTrack");
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+      });
+    }
+
+    let autoSlideTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideTimer);
+      autoSlideTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+    }
+
+    nextBtn.addEventListener("click", () => { goToSlide(currentSlide + 1); resetAutoSlide(); });
+    prevBtn.addEventListener("click", () => { goToSlide(currentSlide - 1); resetAutoSlide(); });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => { goToSlide(Number(dot.dataset.index)); resetAutoSlide(); });
+    });
+
+    // ==========================================
+    // 3. KATALOG & PENCARIAN PRODUK
+    // ==========================================
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const productGrid = document.getElementById("productGrid");
+    const resultCount = document.getElementById("resultCount");
+
+    function formatRupiah(num) {
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function renderProducts(items) {
+      resultCount.textContent = `Menampilkan ${items.length} produk`;
+      if (!items.length) {
+        productGrid.innerHTML = `<div class="empty-state"><p>Produk tidak ditemukan untuk kata kunci tersebut.</p></div>`;
+        return;
+      }
+
+      productGrid.innerHTML = items.map((p) => `
+        <article class="product-card">
+          <div class="product-thumb">
+            <span class="trend-pill">Tren ${p.trend_score}%</span>
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="product-body">
+            <div class="product-meta">
+              <span class="cat-tag">${p.category}</span>
+              <span class="origin-tag">${p.country}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="product-footer">
+              <strong class="price">${formatRupiah(p.price)}</strong>
+              <div class="card-actions">
+                <button type="button" class="btn-cart" onclick="addToCart(${p.id}, false)">+ Keranjang</button>
+                <button type="button" class="btn-buy-now" onclick="addToCart(${p.id}, true)">Beli</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterProducts() {
+      const q = searchInput.value.trim().toLowerCase();
+      const category = categorySelect.value;
+
+      const filtered = PRODUCTS.filter((item) => {
+        const cocokKategori = category === "Semua" || item.category === category;
+        const cocokTeks =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.country.toLowerCase().includes(q);
+        return cocokKategori && cocokTeks;
+      });
+
+      renderProducts(filtered);
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      filterProducts();
+      document.getElementById("katalog").scrollIntoView({ behavior: "smooth" });
+    });
+
+    categorySelect.addEventListener("change", filterProducts);
+    renderProducts(PRODUCTS);
+
+    // ==========================================
+    // 4. SISTEM KERANJANG BELANJA & CHECKOUT WA
+    // ==========================================
+    const STORAGE_KEY = "trendpulse_cart_v1";
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const cartBadge = document.getElementById("cartBadge");
+    const floatingCartBar = document.getElementById("floatingCartBar");
+    const floatingCartText = document.getElementById("floatingCartText");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartCheckoutBox = document.getElementById("cartCheckoutBox");
+    const cartTotalPrice = document.getElementById("cartTotalPrice");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const toastMsg = document.getElementById("toastMsg");
+
+    let toastTimer;
+    function showToast(text) {
+      toastMsg.textContent = text;
+      toastMsg.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastMsg.classList.remove("show"), 2200);
+    }
+
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function openCart() {
+      cartOverlay.hidden = false;
+      cartDrawer.classList.add("open");
+      cartDrawer.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      cartDrawer.setAttribute("aria-hidden", "true");
+      setTimeout(() => { cartOverlay.hidden = true; }, 250);
+    }
+
+    openCartBtn.addEventListener("click", openCart);
+    floatingCartBar.addEventListener("click", openCart);
+    closeCartBtn.addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+
+    window.addToCart = function(productId, openDrawerImmediately) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      if (openDrawerImmediately) {
+        openCart();
+      } else {
+        showToast(`"${product.name}" masuk ke keranjang`);
+      }
+    };
+
+    window.changeQty = function(productId, delta) {
+      const idx = cart.findIndex((item) => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+    };
+
+    window.removeItem = function(productId) {
+      cart = cart.filter((item) => item.id !== productId);
+      saveCart();
+    };
+
+    clearCartBtn.addEventListener("click", () => {
+      cart = [];
+      saveCart();
+      showToast("Keranjang dikosongkan");
+    });
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartBadge.textContent = totalQty;
+      cartTotalPrice.textContent = formatRupiah(totalAmount);
+
+      if (totalQty > 0) {
+        floatingCartBar.hidden = false;
+        floatingCartText.textContent = `🛒 ${totalQty} Item • ${formatRupiah(totalAmount)}`;
+      } else {
+        floatingCartBar.hidden = true;
+      }
+
+      if (!cart.length) {
+        cartCheckoutBox.style.display = "none";
+        cartItemsList.innerHTML = `
+          <div class="cart-empty">
+            <p>Keranjang kamu masih kosong.</p>
+            <span>Pilih produk dari katalog terlebih dahulu untuk mulai memesan.</span>
+          </div>
+        `;
+        return;
+      }
+
+      cartCheckoutBox.style.display = "block";
+      cartItemsList.innerHTML = cart.map((item) => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <p>${formatRupiah(item.price)} x ${item.qty}</p>
+            <strong>Subtotal: ${formatRupiah(item.price * item.qty)}</strong>
+          </div>
+          <div class="qty-controls">
+            <button type="button" onclick="changeQty(${item.id}, -1)" aria-label="Kurangi jumlah">−</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="changeQty(${item.id}, 1)" aria-label="Tambah jumlah">+</button>
+            <button type="button" class="remove-item-btn" onclick="removeItem(${item.id})" aria-label="Hapus item">🗑</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!cart.length) return;
+
+      const nama = document.getElementById("buyerName").value.trim();
+      const alamat = document.getElementById("buyerAddress").value.trim();
+      const metode = document.getElementById("paymentMethod").value;
+      const catatan = document.getElementById("buyerNote").value.trim() || "-";
+
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const daftarItem = cart
+        .map((item, i) => `${i + 1}. ${item.name} (${item.qty}x) = ${formatRupiah(item.price * item.qty)}`)
+        .join("\n");
+
+      const pesanWA =
+        `Halo *TrendPulse*, saya ingin memesan produk berikut:\n\n` +
+        `*Daftar Pesanan:*\n${daftarItem}\n\n` +
+        `*Total Belanja:* ${formatRupiah(totalAmount)}\n` +
+        `*Metode Pembayaran:* ${metode}\n\n` +
+        `*Data Pembeli:*\n` +
+        `• Nama: ${nama}\n` +
+        `• Alamat: ${alamat}\n` +
+        `• Catatan: ${catatan}\n\n` +
+        `Mohon info konfirmasi stok dan ongkirnya ya, terima kasih!`;
+
+      const waUrl = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesanWA)}`;
+      window.open(waUrl, "_blank");
+    });
+
+    updateCartUI();
+
+    // ==========================================
+    // 5. STATISTIK TREN PER NEGARA
+    // ==========================================
+    const countryTabs = document.querySelectorAll(".country-tab");
+    const statsPanel = document.getElementById("statsPanel");
+
+    function renderCountryStats(countryName) {
+      const data = TREND_STATS[countryName];
+      if (!data) return;
+
+      const barsHtml = data.categories.map((cat) => `
+        <div class="stat-row">
+          <div class="stat-label-group">
+            <span>${cat.label}</span>
+            <strong>${cat.percent}%</strong>
+          </div>
+          <div class="stat-track">
+            <div class="stat-fill" style="width: ${cat.percent}%;"></div>
+          </div>
+        </div>
+      `).join("");
+
+      const topListHtml = data.top_items.map((item) => `<li>${item}</li>`).join("");
+
+      statsPanel.innerHTML = `
+        <div class="stats-grid">
+          <div class="stats-bars">
+            <h3>Indeks Minat Kategori — ${countryName}</h3>
+            <p class="stats-note">${data.highlight}</p>
+            ${barsHtml}
+          </div>
+          <div class="stats-highlights">
+            <h3>Kata Kunci & Item Menonjol</h3>
+            <ul class="top-trend-list">${topListHtml}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    countryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        countryTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderCountryStats(tab.dataset.country);
+      });
+    });
+
+    renderCountryStats("Indonesia");
+  </script>
+</body>
+</html>

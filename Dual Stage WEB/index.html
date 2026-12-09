@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Baju — Preorder & Desain</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR ABU-ABU BLUR TRANSPARAN -->
+    <header class="navbar">
+        <div class="brand">WEAR<span>LAB</span></div>
+
+        <nav class="nav-menu" id="navMenu">
+            <button class="nav-btn active" onclick="openPage('home', this)">Home</button>
+            <button class="nav-btn" onclick="openPage('about', this)">About</button>
+            <button class="nav-btn" onclick="openPage('product', this)">Product</button>
+            <button class="nav-btn" onclick="openPage('thread', this)">Thread</button>
+            <button class="nav-btn" onclick="openPage('cp', this)">CP</button>
+        </nav>
+
+        <button class="burger" id="burgerBtn" aria-label="Buka Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main class="viewport">
+
+        <!-- 1. HOME: GAMBAR BERGULIR SENDIRI -->
+        <section id="home" class="page active">
+            <div class="hero-box">
+                <div class="hero-track" id="heroTrack">
+                    <div class="hero-slide" style="background-image: linear-gradient(rgba(17,24,39,0.35), rgba(17,24,39,0.45)), url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1400&q=80');">
+                        <div class="hero-text">
+                            <span class="tag">PRE-ORDER BATCH</span>
+                            <h1>Desain Kaos Karakter & Harian</h1>
+                            <p>Produksi terarah sesuai pesanan. Nyaman dipakai seharian.</p>
+                            <button class="btn-accent" onclick="jumpToProduct()">Lihat Produk</button>
+                        </div>
+                    </div>
+                    <div class="hero-slide" style="background-image: linear-gradient(rgba(17,24,39,0.35), rgba(17,24,39,0.45)), url('https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=1400&q=80');">
+                        <div class="hero-text">
+                            <span class="tag">OVERSIZE & REGULAR</span>
+                            <h1>Potongan Pas, Jatuhnya Rapi</h1>
+                            <p>Geser foto tiap desain di katalog untuk melihat detail tampak depan & belakang.</p>
+                            <button class="btn-accent" onclick="jumpToProduct()">Cek Katalog</button>
+                        </div>
+                    </div>
+                    <div class="hero-slide" style="background-image: linear-gradient(rgba(17,24,39,0.35), rgba(17,24,39,0.45)), url('https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=1400&q=80');">
+                        <div class="hero-text">
+                            <span class="tag">DIRECT WHATSAPP</span>
+                            <h1>Pesan Pre-Order Lebih Simpel</h1>
+                            <p>Pilih model, cek harga, langsung kirim format order ke WhatsApp.</p>
+                            <button class="btn-accent" onclick="jumpToProduct()">Pesan Sekarang</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT: BAJU TERBUAT DARI APA -->
+        <section id="about" class="page">
+            <div class="container">
+                <span class="section-label">BAHAN & MATERIAL</span>
+                <h2>Baju Kami Terbuat dari Apa?</h2>
+                <p class="lead">Kami mengutamakan kenyamanan kain, kerapihan jahitan, dan ketahanan sablon untuk pemakaian jangka panjang.</p>
+
+                <div class="material-grid">
+                    <div class="material-card">
+                        <h3>Cotton Combed 24s / 30s</h3>
+                        <p>Serat katun alami yang adem, menyerap keringat, dan tidak kaku di kulit. Pas untuk cuaca tropis maupun aktivitas padat.</p>
+                    </div>
+                    <div class="material-card">
+                        <h3>Jahitan Rantai & Overdeck Rapi</h3>
+                        <p>Bagian pundak dan leher diperkuat jahitan rantai agar kerah tidak mudah melar setelah dicuci berulang kali.</p>
+                    </div>
+                    <div class="material-card">
+                        <h3>Sablon Presisi & Awet</h3>
+                        <p>Detail desain dicetak tajam mengikuti arah serat kain, dirawat dengan mengikuti aturan cuci yang dianjurkan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PRODUCT: KATEGORI + SLIDER FOTO DI TIAP CARD + BELI PREORDER & HARGA -->
+        <section id="product" class="page">
+            <div class="container">
+                <span class="section-label">KATALOG DESAIN</span>
+                <h2>Produk Pre-Order</h2>
+                <p class="lead">Geser panah atau titik pada foto untuk melihat sudut desain baju sebelum memesan.</p>
+
+                <!-- Filter Kategori -->
+                <div class="filter-bar">
+                    <button class="filter-btn active" onclick="filterProducts('all', this)">Semua</button>
+                    <button class="filter-btn" onclick="filterProducts('oversize', this)">Baju Oversize</button>
+                    <button class="filter-btn" onclick="filterProducts('regular', this)">Baju Tidak Oversize (Regular)</button>
+                </div>
+
+                <div class="product-grid" id="productGrid">
+                    <!-- CARD 1: OVERSIZE -->
+                    <article class="product-card" data-category="oversize">
+                        <div class="card-slider" data-index="0">
+                            <div class="card-slides">
+                                <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80" alt="Desain Oversize 01 Tampak 1">
+                                <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="Desain Oversize 01 Tampak 2">
+                                <img src="https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=800&q=80" alt="Desain Oversize 01 Tampak 3">
+                            </div>
+                            <button class="slide-arrow prev" onclick="slideCard(this, -1)" aria-label="Foto sebelumnya">‹</button>
+                            <button class="slide-arrow next" onclick="slideCard(this, 1)" aria-label="Foto berikutnya">›</button>
+                            <div class="slide-dots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <span class="cat-badge">Oversize</span>
+                            <h3 class="product-title">Nocturne Boxy Tee — Charcoal</h3>
+                            <div class="card-footer-row">
+                                <a class="btn-preorder" target="_blank" rel="noopener"
+                                   href="https://wa.me/6281234567890?text=Halo%20min,%20saya%20mau%20Beli%20Preorder%20*Nocturne%20Boxy%20Tee%20%E2%80%94%20Charcoal*%20(Kategori:%20Oversize,%20Harga:%20Rp115.000)">
+                                    Beli Preorder
+                                </a>
+                                <span class="price-tag">Rp 115.000</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD 2: REGULAR (TIDAK OVERSIZE) -->
+                    <article class="product-card" data-category="regular">
+                        <div class="card-slider" data-index="0">
+                            <div class="card-slides">
+                                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80" alt="Desain Regular 02 Tampak 1">
+                                <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=800&q=80" alt="Desain Regular 02 Tampak 2">
+                            </div>
+                            <button class="slide-arrow prev" onclick="slideCard(this, -1)" aria-label="Foto sebelumnya">‹</button>
+                            <button class="slide-arrow next" onclick="slideCard(this, 1)" aria-label="Foto berikutnya">›</button>
+                            <div class="slide-dots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <span class="cat-badge">Regular (Tidak Oversize)</span>
+                            <h3 class="product-title">Clean Line Classic — Mist White</h3>
+                            <div class="card-footer-row">
+                                <a class="btn-preorder" target="_blank" rel="noopener"
+                                   href="https://wa.me/6281234567890?text=Halo%20min,%20saya%20mau%20Beli%20Preorder%20*Clean%20Line%20Classic%20%E2%80%94%20Mist%20White*%20(Kategori:%20Regular,%20Harga:%20Rp95.000)">
+                                    Beli Preorder
+                                </a>
+                                <span class="price-tag">Rp 95.000</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD 3: OVERSIZE -->
+                    <article class="product-card" data-category="oversize">
+                        <div class="card-slider" data-index="0">
+                            <div class="card-slides">
+                                <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80" alt="Desain Oversize 03 Tampak 1">
+                                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80" alt="Desain Oversize 03 Tampak 2">
+                            </div>
+                            <button class="slide-arrow prev" onclick="slideCard(this, -1)" aria-label="Foto sebelumnya">‹</button>
+                            <button class="slide-arrow next" onclick="slideCard(this, 1)" aria-label="Foto berikutnya">›</button>
+                            <div class="slide-dots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <span class="cat-badge">Oversize</span>
+                            <h3 class="product-title">Studio Drop Graphic — Slate</h3>
+                            <div class="card-footer-row">
+                                <a class="btn-preorder" target="_blank" rel="noopener"
+                                   href="https://wa.me/6281234567890?text=Halo%20min,%20saya%20mau%20Beli%20Preorder%20*Studio%20Drop%20Graphic%20%E2%80%94%20Slate*%20(Kategori:%20Oversize,%20Harga:%20Rp120.000)">
+                                    Beli Preorder
+                                </a>
+                                <span class="price-tag">Rp 120.000</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- CARD 4: REGULAR (TIDAK OVERSIZE) -->
+                    <article class="product-card" data-category="regular">
+                        <div class="card-slider" data-index="0">
+                            <div class="card-slides">
+                                <img src="https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=800&q=80" alt="Desain Regular 04 Tampak 1">
+                                <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=800&q=80" alt="Desain Regular 04 Tampak 2">
+                            </div>
+                            <button class="slide-arrow prev" onclick="slideCard(this, -1)" aria-label="Foto sebelumnya">‹</button>
+                            <button class="slide-arrow next" onclick="slideCard(this, 1)" aria-label="Foto berikutnya">›</button>
+                            <div class="slide-dots">
+                                <span class="dot active"></span>
+                                <span class="dot"></span>
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <span class="cat-badge">Regular (Tidak Oversize)</span>
+                            <h3 class="product-title">Everyday Fit Pocket — Ash</h3>
+                            <div class="card-footer-row">
+                                <a class="btn-preorder" target="_blank" rel="noopener"
+                                   href="https://wa.me/6281234567890?text=Halo%20min,%20saya%20mau%20Beli%20Preorder%20*Everyday%20Fit%20Pocket%20%E2%80%94%20Ash*%20(Kategori:%20Regular,%20Harga:%20Rp99.000)">
+                                    Beli Preorder
+                                </a>
+                                <span class="price-tag">Rp 99.000</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. THREAD: OMONGAN ORANG-ORANG TENTANG PRODUK (BERGULIR SENDIRI) -->
+        <section id="thread" class="page">
+            <div class="container">
+                <span class="section-label">KOMUNITAS & ULASAN</span>
+                <h2>Thread Orang-Orang</h2>
+                <p class="lead">Catatan dan obrolan pembeli mengenai bahan, potongan, dan tampilan desain. (Bergulir otomatis)</p>
+
+                <div class="thread-viewport" id="threadViewport">
+                    <div class="thread-track" id="threadTrack">
+                        <!-- Item diduplikasi agar loop bergulir terasa mulus -->
+                        <div class="thread-item">
+                            <div class="thread-top">
+                                <strong>@dimas_k</strong>
+                                <span>Membeli Oversize</span>
+                            </div>
+                            <p>"Potongan boxy-nya pas, nggak kebesaran aneh di bahu. Bahannya juga adem buat dipakai jalan sore."</p>
+                        </div>
+
+                        <div class="thread-item">
+                            <div class="thread-top">
+                                <strong>@nadia.r</strong>
+                                <span>Membeli Regular</span>
+                            </div>
+                            <p>"Ambil yang tidak oversize karena buat dipakai di dalam outer. Jatuhnya rapi dan jahitan lehernya kuat."</p>
+                        </div>
+
+                        <div class="thread-item">
+                            <div class="thread-top">
+                                <strong>@yogapratama</strong>
+                                <span>Pre-Order Batch 1</span>
+                            </div>
+                            <p>"Enak banget bisa geser foto desainnya dulu di katalog, jadi tahu detail motifnya sebelum chat WA."</p>
+                        </div>
+
+                        <div class="thread-item">
+                            <div class="thread-top">
+                                <strong>@salsa_m</strong>
+                                <span>Membeli Oversize</span>
+                            </div>
+                            <p>"Warna abu-abunya kalem, gampang dipaduin sama celana apa aja. Proses PO-nya juga jelas infonya."</p>
+                        </div>
+
+                        <!-- Duplikat untuk loop mulus -->
+                        <div class="thread-item">
+                            <div class="thread-top">
+                                <strong>@dimas_k</strong>
+                                <span>Membeli Oversize</span>
+                            </div>
+                            <p>"Potongan boxy-nya pas, nggak kebesaran aneh di bahu. Bahannya juga adem buat dipakai jalan sore."</p>
+                        </div>
+
+                        <div class="thread-item">
+                            <div class="thread-top">
+                                <strong>@nadia.r</strong>
+                                <span>Membeli Regular</span>
+                            </div>
+                            <p>"Ambil yang tidak oversize karena buat dipakai di dalam outer. Jatuhnya rapi dan jahitan lehernya kuat."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CP: CONTACT PERSON -->
+        <section id="cp" class="page">
+            <div class="container">
+                <span class="section-label">KONTAK RESMI</span>
+                <h2>Contact Person (CP)</h2>
+                <p class="lead">Butuh tanya ukuran, jadwal batch pre-order, atau kerja sama? Hubungi kontak di bawah.</p>
+
+                <div class="cp-card">
+                    <div class="cp-row">
+                        <span>WhatsApp Bisnis</span>
+                        <strong>+62 812-3456-7890</strong>
+                    </div>
+                    <div class="cp-row">
+                        <span>Jam Layanan</span>
+                        <strong>Senin – Sabtu, 09.00 – 20.00 WIB</strong>
+                    </div>
+                    <div class="cp-row">
+                        <span>Email</span>
+                        <strong>halo@wearlab-id.example</strong>
+                    </div>
+                    <a class="btn-accent cp-wa-btn" target="_blank" rel="noopener"
+                       href="https://wa.me/6281234567890?text=Halo%20CP,%20saya%20ingin%20bertanya%20seputar%20produk%20baju%20dan%20pre-order.">
+                        Chat WhatsApp Sekarang
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Perpindahan Halaman dengan Transisi Slow-Motion Halus
+        function openPage(targetId, btnEl) {
+            const pages = document.querySelectorAll('.page');
+            const buttons = document.querySelectorAll('.nav-btn');
+
+            pages.forEach(page => {
+                if (page.id === targetId) {
+                    page.classList.add('active');
+                    page.scrollTop = 0;
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (btnEl) {
+                btnEl.classList.add('active');
+            } else {
+                const matchingBtn = Array.from(buttons).find(b => b.textContent.trim().toLowerCase() === targetId);
+                if (matchingBtn) matchingBtn.classList.add('active');
+            }
+
+            // Tutup menu burger di HP
+            document.getElementById('navMenu').classList.remove('open');
+        }
+
+        function jumpToProduct() {
+            openPage('product', null);
+        }
+
+        // 2. Toggle Menu Burger di HP
+        document.getElementById('burgerBtn').addEventListener('click', () => {
+            document.getElementById('navMenu').classList.toggle('open');
+        });
+
+        // 3. Home Hero Auto-Slide
+        let heroIdx = 0;
+        const heroTrack = document.getElementById('heroTrack');
+        const totalHeroSlides = 3;
+
+        setInterval(() => {
+            heroIdx = (heroIdx + 1) % totalHeroSlides;
+            heroTrack.style.transform = `translateX(-${heroIdx * 100}%)`;
+        }, 4500);
+
+        // 4. Filter Kategori Produk (Oversize / Regular / Semua)
+        function filterProducts(category, btnEl) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const cardCat = card.getAttribute('data-category');
+                if (category === 'all' || cardCat === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 5. Geser Foto di Dalam Tiap Card Produk
+        function slideCard(arrowBtn, direction) {
+            const slider = arrowBtn.closest('.card-slider');
+            const slidesEl = slider.querySelector('.card-slides');
+            const total = slidesEl.querySelectorAll('img').length;
+            const dots = slider.querySelectorAll('.dot');
+
+            let current = parseInt(slider.getAttribute('data-index'), 10) || 0;
+            current = (current + direction + total) % total;
+
+            slider.setAttribute('data-index', current);
+            slidesEl.style.transform = `translateX(-${current * 100}%)`;
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === current);
+            });
+        }
+
+        // 6. Thread Bergulir Otomatis (Auto-Scroll Halus)
+        const threadViewport = document.getElementById('threadViewport');
+        let threadPaused = false;
+
+        threadViewport.addEventListener('mouseenter', () => threadPaused = true);
+        threadViewport.addEventListener('mouseleave', () => threadPaused = false);
+        threadViewport.addEventListener('touchstart', () => threadPaused = true, { passive: true });
+        threadViewport.addEventListener('touchend', () => threadPaused = false);
+
+        setInterval(() => {
+            const threadPageActive = document.getElementById('thread').classList.contains('active');
+            if (!threadPageActive || threadPaused) return;
+
+            threadViewport.scrollTop += 1;
+            if (threadViewport.scrollTop >= threadViewport.scrollHeight - threadViewport.clientHeight - 1) {
+                threadViewport.scrollTop = 0;
+            }
+        }, 28);
+    </script>
+</body>
+</html>

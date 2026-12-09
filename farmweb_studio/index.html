@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketWeb Studio — Peternakan Ayam Broiler & Ayam Petelur Profesional</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <button type="button" class="brand" data-page="home">
+      <span class="brand-badge">NF</span>
+      <span>NusaFarm <strong>Poultry</strong></span>
+    </button>
+
+    <div class="nav-right">
+      <nav class="nav-menu" id="navMenu">
+        <button type="button" class="nav-tab active" data-page="home">Home</button>
+        <button type="button" class="nav-tab" data-page="about">About</button>
+        <button type="button" class="nav-tab" data-page="broiler">Ayam Broiler</button>
+        <button type="button" class="nav-tab" data-page="petelur">Ayam Petelur</button>
+        <button type="button" class="nav-tab" data-page="produk">Produk Kami</button>
+        <button type="button" class="nav-tab" data-page="kontak">Place & Pemesanan</button>
+      </nav>
+
+      <button type="button" class="btn-nav-order" data-page="kontak">Pesan Sekarang</button>
+
+      <!-- Burger Menu HP -->
+      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menu navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- KONTAINER HALAMAN (PINDAH HALAMAN SLIDE TANPA SCROLL PANJANG) -->
+  <main class="page-viewport">
+
+    <!-- ==========================================
+         HALAMAN 1: HOME
+         ========================================== -->
+    <section id="page-home" class="page-panel active">
+      <div class="page-container">
+        <div class="hero-card">
+          <div class="hero-text">
+            <span class="pill-green">PETERNAKAN MODERN • BIOSEKURITI KETAT</span>
+            <h1>Pasokan Ayam Broiler Segar & Telur Ayam Berkualitas Langsung dari Kandang</h1>
+            <p>
+              Melayani kebutuhan rumah tangga, katering, restoran, pedagang pasar, hingga mitra grosir dengan standar pemeliharaan higienis, pakan bernutrisi, dan pengiriman tepat waktu.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-contrast" data-page="produk">Lihat Produk & Harga</button>
+              <button type="button" class="btn-green-outline" data-page="kontak">Hubungi Pemesanan WA</button>
+            </div>
+
+            <div class="hero-metrics">
+              <div>
+                <strong>100% Segar</strong>
+                <span>Panen & sortir harian</span>
+              </div>
+              <div>
+                <strong>Standar Higienis</strong>
+                <span>Kandang terkontrol & bersih</span>
+              </div>
+              <div>
+                <strong>Ecer & Grosir</strong>
+                <span>Siap kirim ke lokasi mitra</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=80" alt="Peternakan Ayam Modern NusaFarm" />
+          </div>
+        </div>
+
+        <!-- Shortcut Kartu Navigasi Halaman -->
+        <div class="quick-nav-grid">
+          <article class="quick-card" data-page="broiler">
+            <span class="q-tag">PEDAGING UNGGUL</span>
+            <h3>Budidaya Ayam Broiler</h3>
+            <p>Pelajari standar pemeliharaan ayam pedaging berdaging tebal dan sehat.</p>
+            <span class="q-link">Buka Halaman →</span>
+          </article>
+
+          <article class="quick-card" data-page="petelur">
+            <span class="q-tag">PRODUKSI HARIAN</span>
+            <h3>Budidaya Ayam Petelur</h3>
+            <p>Ketahui proses produksi telur segar bercangkang kuat dan kuning cerah.</p>
+            <span class="q-link">Buka Halaman →</span>
+          </article>
+
+          <article class="quick-card" data-page="produk">
+            <span class="q-tag contrast">SIAP ORDER</span>
+            <h3>Katalog Produk Kami</h3>
+            <p>Pilih karkas ayam broiler, ayam hidup, hingga telur tray siap kirim ke WA.</p>
+            <span class="q-link">Lihat Produk →</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 2: ABOUT
+         ========================================== -->
+    <section id="page-about" class="page-panel">
+      <div class="page-container">
+        <div class="page-header">
+          <span class="eyebrow">TENTANG KAMI</span>
+          <h2>Profil Peternakan NusaFarm Poultry</h2>
+          <p>Komitmen kami menghadirkan protein hewani yang aman, halal, dan terjangkau bagi masyarakat dan pelaku usaha kuliner.</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=900&q=80" alt="Fasilitas Kandang Bersih" />
+          </div>
+
+          <div class="content-box">
+            <h3>Manajemen Peternakan Profesional & Berkelanjutan</h3>
+            <p>
+              NusaFarm Poultry mengelola unit budidaya ayam broiler dan ayam petelur dengan sistem biosekuriti terpadu. Mulai dari pemilihan bibit DOC/pullet unggul, formulasi pakan bernutrisi seimbang, hingga pengawasan kesehatan unggas secara berkala.
+            </p>
+            <p>
+              Dengan alur distribusi langsung dari peternakan ke pembeli, kesegaran daging ayam dan telur tetap terjaga tanpa melalui rantai distribusi yang terlalu panjang.
+            </p>
+
+            <div class="pillar-list">
+              <div class="pillar-item">
+                <span class="check-badge">✓</span>
+                <div>
+                  <strong>Pakan & Nutrisi Terukur</strong>
+                  <span>Mendukung pertumbuhan daging optimal dan kualitas kuning telur yang pekat.</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="check-badge">✓</span>
+                <div>
+                  <strong>Kebersihan & Sanitasi Kandang</strong>
+                  <span>Desinfeksi rutin dan sirkulasi udara terkontrol untuk meminimalkan risiko penyakit.</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <span class="check-badge">✓</span>
+                <div>
+                  <strong>Kemitraan Pasokan Rutin</strong>
+                  <span>Mendukung suplai terjadwal untuk warung makan, restoran, toko sembako, dan katering.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="page-bottom-cta">
+              <button type="button" class="btn-contrast" data-page="produk">Jelajahi Produk Kami</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 3: AYAM BROILER (PENJELASAN)
+         ========================================== -->
+    <section id="page-broiler" class="page-panel">
+      <div class="page-container">
+        <div class="page-header">
+          <span class="eyebrow">UNIT PEDAGING</span>
+          <h2>Ayam Broiler (Ayam Pedaging Unggul)</h2>
+          <p>Dikelola dengan sistem pemeliharaan intensif untuk menghasilkan daging empuk, bersih, dan bobot seragam.</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="content-box">
+            <h3>Apa Itu Ayam Broiler di NusaFarm?</h3>
+            <p>
+              Ayam broiler merupakan ras ayam pedaging unggulan yang dibudidayakan khusus untuk menghasilkan daging berkualitas tinggi dalam waktu pemeliharaan yang terukur (sekitar 28–35 hari masa panen).
+            </p>
+            <p>
+              Di peternakan kami, ayam broiler dipelihara dengan kontrol suhu kandang yang stabil, pemberian air minum bersih, serta manajemen pakan bertahap (*starter* dan *finisher*) sehingga menghasilkan tekstur daging yang lembut dan rendah lemak berlebih.
+            </p>
+
+            <div class="info-cards-2">
+              <div class="mini-card">
+                <strong>Bobot Panen Terukur</strong>
+                <p>Tersedia pilihan ukuran mulai dari 0,8 kg hingga 2,2 kg per ekor sesuai kebutuhan usaha kuliner.</p>
+              </div>
+              <div class="mini-card">
+                <strong>Proses Potong Higienis</strong>
+                <p>Tersedia dalam bentuk ayam hidup maupun karkas segar bersih yang diproses sesuai standar halal.</p>
+              </div>
+            </div>
+
+            <div class="page-bottom-cta">
+              <button type="button" class="btn-contrast" onclick="pesanLangsungWA('Ayam Broiler (Hidup / Karkas Segar)')">
+                Pesan Ayam Broiler via WA
+              </button>
+              <button type="button" class="btn-green-outline" data-page="petelur">Lanjut ke Ayam Petelur →</button>
+            </div>
+          </div>
+
+          <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80" alt="Budidaya Ayam Broiler" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 4: AYAM PETELUR (PENJELASAN)
+         ========================================== -->
+    <section id="page-petelur" class="page-panel">
+      <div class="page-container">
+        <div class="page-header">
+          <span class="eyebrow">UNIT PRODUKSI TELUR</span>
+          <h2>Ayam Petelur (Layer Produktif)</h2>
+          <p>Menghasilkan telur ayam negeri segar setiap hari dengan cangkang tebal, bersih, dan nutrisi terjaga.</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="image-frame">
+            <img src="https://images.unsplash.com/photo-1569288052389-dac9b01c9c05?auto=format&fit=crop&w=900&q=80" alt="Telur Ayam Segar dari Kandang" />
+          </div>
+
+          <div class="content-box">
+            <h3>Keunggulan Sistem Ayam Petelur Kami</h3>
+            <p>
+              Ayam petelur (*layer*) di NusaFarm Poultry dirawat menggunakan sistem kandang baterai modern yang memudahkan pemantauan kesehatan tiap individu ayam serta menjaga telur tetap bersih dari kotoran sejak pertama kali keluar.
+            </p>
+            <p>
+              Pemberian pakan kaya kalsium, protein, dan mineral seimbang memastikan cangkang telur tidak mudah retak saat pengiriman serta memiliki putih telur kental dan kuning telur segar.
+            </p>
+
+            <div class="info-cards-2">
+              <div class="mini-card">
+                <strong>Panen & Sortir Pagi–Sore</strong>
+                <p>Telur dikumpulkan dua kali sehari dan disortir berdasarkan ukuran serta keutuhan cangkang.</p>
+              </div>
+              <div class="mini-card">
+                <strong>Kemasan Tray & Ikat Grosir</strong>
+                <p>Siap melayani pembelian per kilogram, per tray (30 butir), maupun ikat partai besar.</p>
+              </div>
+            </div>
+
+            <div class="page-bottom-cta">
+              <button type="button" class="btn-contrast" onclick="pesanLangsungWA('Telur Ayam Negeri Segar (Per Kg / Tray)')">
+                Pesan Telur Segar via WA
+              </button>
+              <button type="button" class="btn-green-outline" data-page="produk">Lihat Semua Produk →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 5: PRODUK KAMI & PENJELASAN
+         ========================================== -->
+    <section id="page-produk" class="page-panel">
+      <div class="page-container">
+        <div class="page-header">
+          <span class="eyebrow">KATALOG PRODUK</span>
+          <h2>Produk Segar & Olahan dari Peternakan Kami</h2>
+          <p>Klik tombol <strong>Pesan Produk Ini</strong> untuk langsung mengirim format pemesanan ke WhatsApp kami.</p>
+        </div>
+
+        <div class="product-grid">
+          <!-- Produk 1 -->
+          <article class="product-card">
+            <div class="prod-img">
+              <span class="prod-badge">TERLARIS</span>
+              <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=800&q=80" alt="Karkas Ayam Broiler Segar" />
+            </div>
+            <div class="prod-body">
+              <span class="prod-cat">Ayam Broiler</span>
+              <h3>Karkas Ayam Broiler Segar (Utuh / Potong)</h3>
+              <p>Daging ayam potong segar tanpa bulu dan jeroan, diproses higienis pada hari pengiriman. Cocok untuk rumah tangga, ayam geprek, dan katering.</p>
+              <div class="prod-footer">
+                <div>
+                  <small>Estimasi Harga</small>
+                  <strong>Rp 34.000 / kg</strong>
+                </div>
+                <button type="button" class="btn-contrast small" onclick="pesanLangsungWA('Karkas Ayam Broiler Segar (Rp 34.000/kg)')">
+                  Pesan Produk Ini
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 2 -->
+          <article class="product-card">
+            <div class="prod-img">
+              <span class="prod-badge">PANEN HARIAN</span>
+              <img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=800&q=80" alt="Telur Ayam Negeri Segar" />
+            </div>
+            <div class="prod-body">
+              <span class="prod-cat">Ayam Petelur</span>
+              <h3>Telur Ayam Negeri Segar (Tray / Kg)</h3>
+              <p>Telur ayam pilihan langsung dari kandang petelur dengan cangkang kuat dan bersih. Tersedia kemasan per kg (±16 butir) atau 1 tray isi 30 butir.</p>
+              <div class="prod-footer">
+                <div>
+                  <small>Estimasi Harga</small>
+                  <strong>Rp 27.500 / kg</strong>
+                </div>
+                <button type="button" class="btn-contrast small" onclick="pesanLangsungWA('Telur Ayam Negeri Segar (Rp 27.500/kg)')">
+                  Pesan Produk Ini
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 3 -->
+          <article class="product-card">
+            <div class="prod-img">
+              <span class="prod-badge green">GROSIR MITRA</span>
+              <img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80" alt="Ayam Broiler Hidup Partai" />
+            </div>
+            <div class="prod-body">
+              <span class="prod-cat">Partai & Bakul</span>
+              <h3>Ayam Broiler Hidup (Partai / Bakul)</h3>
+              <p>Penjualan ayam broiler hidup langsung timbang di kandang untuk pedagang pasar, rumah potong ayam (RPA), dan mitra distribusi rutin.</p>
+              <div class="prod-footer">
+                <div>
+                  <small>Harga Kandang</small>
+                  <strong>Hubungi Admin</strong>
+                </div>
+                <button type="button" class="btn-contrast small" onclick="pesanLangsungWA('Ayam Broiler Hidup (Partai / Kandang)')">
+                  Pesan Produk Ini
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 4 -->
+          <article class="product-card">
+            <div class="prod-img">
+              <span class="prod-badge green">PERTANIAN</span>
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Pupuk Organik Kohe Ayam" />
+            </div>
+            <div class="prod-body">
+              <span class="prod-cat">Produk Sampingan</span>
+              <h3>Pupuk Organik Kandang Ayam (Karungan)</h3>
+              <p>Kotoran ayam (kohe) kering fermentasi siap pakai untuk menyuburkan tanaman perkebunan, sayur, buah, dan lahan pertanian.</p>
+              <div class="prod-footer">
+                <div>
+                  <small>Kemasan Karung</small>
+                  <strong>Rp 18.000 / karung</strong>
+                </div>
+                <button type="button" class="btn-contrast small" onclick="pesanLangsungWA('Pupuk Organik Kandang Ayam (Rp 18.000/karung)')">
+                  Pesan Produk Ini
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HALAMAN 6: PLACE & NOMOR HUBUNG PEMESANAN
+         ========================================== -->
+    <section id="page-kontak" class="page-panel">
+      <div class="page-container">
+        <div class="page-header">
+          <span class="eyebrow">PLACE & PEMESANAN</span>
+          <h2>Lokasi Kandang & Layanan Order WhatsApp</h2>
+          <p>Silakan kunjungi lokasi peternakan/kios distribusi kami atau kirim pesanan langsung lewat formulir di bawah.</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Kolom Place / Lokasi -->
+          <div class="place-box">
+            <h3>Informasi Place & Kontak Resmi</h3>
+            <div class="contact-list">
+              <div class="c-item">
+                <span class="c-icon">📍</span>
+                <div>
+                  <strong>Alamat Peternakan & Kios</strong>
+                  <p>Jl. Raya Agribisnis No. 45, Karangploso, Kab. Malang, Jawa Timur</p>
+                </div>
+              </div>
+
+              <div class="c-item">
+                <span class="c-icon">📞</span>
+                <div>
+                  <strong>Nomor Hubung / WhatsApp Pemesanan</strong>
+                  <p>+62 812-3456-7890 (Admin Order Ecer & Grosir)</p>
+                </div>
+              </div>
+
+              <div class="c-item">
+                <span class="c-icon">🕒</span>
+                <div>
+                  <strong>Jam Operasional Layanan</strong>
+                  <p>Senin – Minggu: 06.00 – 18.00 WIB (Pengiriman pagi & sore)</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-wrap">
+              <iframe
+                title="Lokasi NusaFarm Poultry"
+                src="https://maps.google.com/maps?q=Karangploso%20Malang&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Kolom Form Pemesanan ke WhatsApp -->
+          <div class="order-form-box">
+            <h3>Formulir Pemesanan Cepat</h3>
+            <p>Isi detail pesananmu, lalu klik tombol oranye di bawah untuk langsung mengirim ke WhatsApp kami.</p>
+
+            <form id="poultryOrderForm" class="poultry-form">
+              <label>
+                <span>Nama Pemesan / Nama Usaha *</span>
+                <input type="text" id="buyerName" placeholder="Contoh: Ibu Sari / Warung Makan Berkah" required />
+              </label>
+
+              <label>
+                <span>Pilih Produk *</span>
+                <select id="buyerProduct" required>
+                  <option value="Karkas Ayam Broiler Segar">Karkas Ayam Broiler Segar</option>
+                  <option value="Telur Ayam Negeri Segar (Kg / Tray)">Telur Ayam Negeri Segar (Kg / Tray)</option>
+                  <option value="Ayam Broiler Hidup (Partai)">Ayam Broiler Hidup (Partai)</option>
+                  <option value="Pupuk Organik Kandang Ayam">Pupuk Organik Kandang Ayam</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Jumlah Pesanan (Kg / Tray / Ekor) *</span>
+                <input type="text" id="buyerQty" placeholder="Contoh: 10 kg atau 3 tray" required />
+              </label>
+
+              <label>
+                <span>Alamat Pengiriman / Ambil di Tempat *</span>
+                <textarea id="buyerAddress" rows="2" placeholder="Tulis alamat kirim atau ketik: Ambil di kandang" required></textarea>
+              </label>
+
+              <button type="submit" class="btn-contrast full">
+                Kirim Pesanan ke WhatsApp Sekarang
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>NusaFarm Poultry • Peternakan Ayam Broiler & Ayam Petelur Profesional</p>
+  </footer>
+
+  <script>
+    // GANTI NOMOR WHATSAPP PEMESANAN DI SINI (Awalan 62)
+    const NOMOR_WA_PEMESANAN = "6281234567890";
+
+    // ==========================================
+    // 1. SISTEM SLIDE MENU (PINDAH HALAMAN)
+    // ==========================================
+    const pageTriggers = document.querySelectorAll("[data-page]");
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const pagePanels = document.querySelectorAll(".page-panel");
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    function switchPage(pageId) {
+      const targetPanel = document.getElementById(`page-${pageId}`);
+      if (!targetPanel) return;
+
+      // Nonaktifkan semua panel & tab
+      pagePanels.forEach((panel) => panel.classList.remove("active"));
+      navTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.page === pageId);
+      });
+
+      // Aktifkan halaman tujuan dengan animasi slide
+      targetPanel.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Tutup menu burger di HP jika sedang terbuka
+      navMenu.classList.remove("open");
+      burgerBtn.classList.remove("active");
+      burgerBtn.setAttribute("aria-expanded", "false");
+    }
+
+    pageTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const destination = trigger.dataset.page;
+        if (destination) switchPage(destination);
+      });
+    });
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      burgerBtn.classList.toggle("active", isOpen);
+      burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    // ==========================================
+    // 2. PESAN PRODUK LANGSUNG KE WHATSAPP
+    // ==========================================
+    window.pesanLangsungWA = function(namaProduk) {
+      const pesan =
+        `Halo *NusaFarm Poultry*, saya tertarik memesan:\n\n` +
+        `• *Produk:* ${namaProduk}\n` +
+        `• *Jumlah:* ...\n` +
+        `• *Alamat Kirim:* ...\n\n` +
+        `Mohon info ketersediaan stok & total harganya ya, terima kasih!`;
+      window.open(`https://wa.me/${NOMOR_WA_PEMESANAN}?text=${encodeURIComponent(pesan)}`, "_blank");
+    };
+
+    // ==========================================
+    // 3. FORM PEMESANAN DI HALAMAN PLACE & KONTAK
+    // ==========================================
+    const poultryOrderForm = document.getElementById("poultryOrderForm");
+    poultryOrderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("buyerName").value.trim();
+      const produk = document.getElementById("buyerProduct").value;
+      const jumlah = document.getElementById("buyerQty").value.trim();
+      const alamat = document.getElementById("buyerAddress").value.trim();
+
+      const pesan =
+        `Halo *NusaFarm Poultry*, saya ingin melakukan pemesanan:\n\n` +
+        `• *Nama Pemesan:* ${nama}\n` +
+        `• *Produk:* ${produk}\n` +
+        `• *Jumlah:* ${jumlah}\n` +
+        `• *Alamat / Pengambilan:* ${alamat}\n\n` +
+        `Mohon konfirmasi jadwal pengiriman & total pembayarannya ya, terima kasih!`;
+
+      window.open(`https://wa.me/${NOMOR_WA_PEMESANAN}?text=${encodeURIComponent(pesan)}`, "_blank");
+    });
+  </script>
+</body>
+</html>

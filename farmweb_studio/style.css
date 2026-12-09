@@ -1,0 +1,795 @@
+:root {
+  /* 2 WARNA UTAMA PETERNAKAN PROFESIONAL (CERAH & BERSIH) */
+  --farm-green: #15803d;
+  --farm-green-dark: #166534;
+  --farm-green-soft: #dcfce7;
+  --farm-cream: #fefce8;
+
+  /* 1 WARNA KONTRAS PENARIK PELANGGAN */
+  --harvest-orange: #ea580c;
+  --harvest-hover: #c2410c;
+
+  /* NETRAL CERAH */
+  --bg-page: #f8fafc;
+  --white: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #475569;
+  --border-light: #e2e8f0;
+  --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-page);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 72px;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.brand strong {
+  color: var(--farm-green);
+}
+
+.brand-badge {
+  background-color: var(--farm-green);
+  color: var(--white);
+  font-size: 0.84rem;
+  font-weight: 900;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-nav-order {
+  background-color: var(--harvest-orange);
+  color: var(--white);
+  border: none;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-nav-order:hover {
+  background-color: var(--harvest-hover);
+}
+
+.burger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 26px;
+  height: 19px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.burger-btn span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 4px;
+  background-color: var(--text-dark);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.burger-btn.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger-btn.active span:nth-child(2) { opacity: 0; }
+.burger-btn.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.nav-menu {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  width: 100%;
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.nav-menu.open {
+  max-height: 360px;
+}
+
+.nav-tab {
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 14px 22px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-light);
+  cursor: pointer;
+}
+
+.nav-tab.active {
+  color: var(--farm-green);
+  background-color: var(--farm-green-soft);
+}
+
+/* SISTEM SLIDE HALAMAN */
+.page-viewport {
+  margin-top: 72px;
+  flex: 1;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.page-panel {
+  display: none;
+  animation: slidePageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-panel.active {
+  display: block;
+}
+
+@keyframes slidePageIn {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.page-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 34px 20px 56px;
+}
+
+/* TOMBOL UTAMA & KONTRAS */
+.btn-contrast {
+  background-color: var(--harvest-orange);
+  color: var(--white);
+  border: none;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.25);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-contrast:hover {
+  background-color: var(--harvest-hover);
+  transform: translateY(-1px);
+}
+
+.btn-contrast.small {
+  padding: 9px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-contrast.full {
+  width: 100%;
+  text-align: center;
+}
+
+.btn-green-outline {
+  background-color: var(--white);
+  color: var(--farm-green);
+  border: 2px solid var(--farm-green);
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.btn-green-outline:hover {
+  background-color: var(--farm-green-soft);
+}
+
+/* HALAMAN 1: HOME */
+.hero-card {
+  background: linear-gradient(135deg, var(--farm-cream) 0%, var(--white) 65%, var(--farm-green-soft) 100%);
+  border: 1px solid #bbf7d0;
+  border-radius: 22px;
+  padding: 28px 22px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  align-items: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+
+.pill-green {
+  display: inline-block;
+  background-color: var(--farm-green-soft);
+  color: var(--farm-green-dark);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hero-text h1 {
+  font-size: 1.85rem;
+  line-height: 1.22;
+  margin-bottom: 12px;
+  color: var(--text-dark);
+}
+
+.hero-text p {
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid #cbd5e1;
+}
+
+.hero-metrics strong {
+  display: block;
+  color: var(--farm-green);
+  font-size: 1rem;
+}
+
+.hero-metrics span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.quick-nav-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.quick-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--farm-green);
+}
+
+.q-tag {
+  display: inline-block;
+  background-color: var(--farm-green-soft);
+  color: var(--farm-green-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.q-tag.contrast {
+  background-color: #ffedd5;
+  color: var(--harvest-orange);
+}
+
+.quick-card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.quick-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.q-link {
+  color: var(--farm-green);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+/* HEADER HALAMAN DALAM */
+.page-header {
+  background-color: var(--white);
+  border-left: 5px solid var(--farm-green);
+  padding: 20px 22px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--farm-green);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+.page-header h2 {
+  font-size: 1.65rem;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: var(--text-muted);
+}
+
+/* SPLIT LAYOUT (ABOUT, BROILER, PETELUR) */
+.split-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  align-items: center;
+  background-color: var(--white);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+
+.image-frame img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.content-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.content-box p {
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.pillar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pillar-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background-color: var(--farm-cream);
+  border: 1px solid #fef08a;
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+.check-badge {
+  background-color: var(--farm-green);
+  color: var(--white);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.pillar-item strong {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.pillar-item span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.info-cards-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mini-card {
+  background-color: var(--farm-green-soft);
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.mini-card strong {
+  display: block;
+  color: var(--farm-green-dark);
+  margin-bottom: 4px;
+}
+
+.mini-card p {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.page-bottom-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* HALAMAN 5: PRODUK KAMI */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.product-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.prod-img {
+  position: relative;
+  height: 195px;
+}
+
+.prod-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prod-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--harvest-orange);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+
+.prod-badge.green {
+  background-color: var(--farm-green);
+}
+
+.prod-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.prod-cat {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--farm-green-soft);
+  color: var(--farm-green-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.prod-body h3 {
+  font-size: 1.12rem;
+  margin-bottom: 8px;
+}
+
+.prod-body p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.prod-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.prod-footer small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.prod-footer strong {
+  color: var(--farm-green-dark);
+  font-size: 1rem;
+}
+
+/* HALAMAN 6: PLACE & PEMESANAN */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.place-box,
+.order-form-box {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.place-box h3,
+.order-form-box h3 {
+  font-size: 1.22rem;
+  margin-bottom: 14px;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.c-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.c-icon {
+  background-color: var(--farm-green-soft);
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.c-item strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--farm-green-dark);
+}
+
+.c-item p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.map-wrap {
+  height: 210px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.order-form-box > p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.poultry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.poultry-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.poultry-form input,
+.poultry-form select,
+.poultry-form textarea {
+  padding: 11px 12px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.92rem;
+}
+
+.poultry-form input:focus,
+.poultry-form select:focus,
+.poultry-form textarea:focus {
+  outline: none;
+  border-color: var(--farm-green);
+}
+
+.footer {
+  background-color: var(--white);
+  border-top: 1px solid var(--border-light);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* DESKTOP (>= 860px) */
+@media (min-width: 860px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .burger-btn {
+    display: none;
+  }
+
+  .nav-menu {
+    position: static;
+    width: auto;
+    max-height: none;
+    background: transparent;
+    flex-direction: row;
+    gap: 6px;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .nav-tab {
+    border-bottom: none;
+    padding: 8px 13px;
+    border-radius: 8px;
+  }
+
+  .nav-tab:hover {
+    background-color: #f1f5f9;
+    color: var(--farm-green);
+  }
+
+  .hero-card {
+    grid-template-columns: 1.15fr 1fr;
+    padding: 40px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.35rem;
+  }
+
+  .hero-visual img {
+    height: 360px;
+  }
+
+  .quick-nav-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .split-layout {
+    grid-template-columns: 1fr 1fr;
+    padding: 34px;
+  }
+
+  .image-frame img {
+    height: 390px;
+  }
+
+  .info-cards-2,
+  .product-grid,
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+html {
+  overflow-x: clip; /* mengunci geser ke samping tanpa merusak sticky/scroll */
+  overscroll-behavior: none; /* mengurangi efek geser/mantul berlebih saat mentok di atas atau bawah */
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+/* Mencegah elemen di dalam halaman mendorong lebar layar keluar */
+main,
+section,
+header,
+footer,
+.page-viewport,
+.page-panel,
+.hero-slider,
+.slider-track {
+  max-width: 100%;
+  overflow-x: clip;
+}

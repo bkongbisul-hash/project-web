@@ -1,0 +1,468 @@
+/* =========================================
+   1. PENGATURAN TEMA & GAMBAR (MUDAH DIUBAH)
+   ========================================= */
+:root {
+  --bg-utama: #faf7f2;          /* Warna latar halaman */
+  --bg-section-alt: #f2ebe1;    /* Warna latar selang-seling */
+  --warna-primer: #241b18;      /* Warna gelap kopi (Header & Teks utama) */
+  --warna-aksen: #c87d4b;       /* Warna karamel / emas hangat */
+  --warna-aksen-terang: #ebd0b0;
+  --teks-gelap: #2c221e;
+  --teks-abu: #6b5e58;
+  --putih: #ffffff;
+
+  /* Ganti URL di bawah ini untuk mengubah foto background halaman Home */
+  --gambar-home: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80');
+}
+
+/* =========================================
+   2. RESET, SMOOTH SCROLL & ANTI LAYAR PUTIH
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px;
+  overflow-x: hidden;             /* Mencegah geser ke samping */
+  overscroll-behavior-y: none;    /* Mencegah efek pantul layar putih saat mentok atas/bawah */
+  background-color: var(--warna-primer); /* Jika browser memantul, warnanya gelap bukan putih */
+}
+
+body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;             /* Mengunci lebar agar tidak melebar keluar layar */
+  background-color: var(--bg-utama);
+  color: var(--teks-gelap);
+  line-height: 1.6;
+}
+
+/* =========================================
+   3. HEADER & TOMBOL BURGER (MODE HP)
+   ========================================= */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background: rgba(36, 27, 24, 0.95);
+  backdrop-filter: blur(8px);
+  color: var(--putih);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 22px;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.brand-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--warna-aksen-terang);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px; /* jarak antara logo bulat dan nama brand */
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%; /* bikin bentuk bulat sempurna */
+  object-fit: cover; /* isi penuh lingkaran tanpa terdistorsi */
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Ikon 3 Garis Burger (Muncul di HP) */
+.burger-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.burger-btn span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--putih);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.burger-btn.active span:nth-child(1) {
+  transform: translateY(8.5px) rotate(45deg);
+}
+.burger-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger-btn.active span:nth-child(3) {
+  transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* Dropdown Menu dari Burger (Mode HP) */
+.nav-menu {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  width: 100%;
+  background-color: #2f231f;
+  display: flex;
+  flex-direction: column;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease-in-out;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.nav-menu.show {
+  max-height: 320px;
+}
+
+.nav-menu a {
+  padding: 15px 25px;
+  color: var(--putih);
+  text-decoration: none;
+  font-size: 1.05rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a:active {
+  background-color: var(--warna-aksen);
+  color: var(--putih);
+  padding-left: 32px;
+}
+
+/* =========================================
+   4. SECTION UMUM & HERO (HOME)
+   ========================================= */
+main {
+  margin-top: 64px;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 45px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+section:nth-child(even) {
+  background-color: var(--bg-section-alt);
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-header h2 {
+  font-size: 1.75rem;
+  color: var(--warna-primer);
+  border-left: 5px solid var(--warna-aksen);
+  padding-left: 12px;
+  margin-bottom: 4px;
+}
+
+.section-header p {
+  color: var(--teks-abu);
+  font-size: 0.95rem;
+  padding-left: 17px;
+}
+
+.hero {
+  background-image: linear-gradient(rgba(20, 14, 12, 0.72), rgba(20, 14, 12, 0.78)), var(--gambar-home);
+  background-size: cover;
+  background-position: center;
+  color: var(--putih);
+  text-align: center;
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 520px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 14px;
+  background: rgba(200, 125, 75, 0.25);
+  border: 1px solid var(--warna-aksen);
+  color: var(--warna-aksen-terang);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  color: var(--putih);
+}
+
+.hero p {
+  font-size: 1rem;
+  color: #e5dcd6;
+  margin-bottom: 26px;
+}
+
+.btn-cta {
+  display: inline-block;
+  padding: 13px 28px;
+  background-color: var(--warna-aksen);
+  color: var(--putih);
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(200, 125, 75, 0.4);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-cta:active {
+  transform: scale(0.96);
+}
+
+/* =========================================
+   5. KARTU MENU & GAMBAR PRODUK
+   ========================================= */
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--putih);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(44, 34, 30, 0.08);
+  transition: transform 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  background-color: #e5dcd6;
+}
+
+.card-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-img-wrapper img {
+  transform: scale(1.06);
+}
+
+.tag-fav {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: var(--warna-primer);
+  color: var(--warna-aksen-terang);
+  font-size: 0.78rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+
+.card-body {
+  padding: 16px 18px;
+}
+
+.card-body h3 {
+  font-size: 1.15rem;
+  color: var(--warna-primer);
+  margin-bottom: 6px;
+}
+
+.card-body p {
+  font-size: 0.9rem;
+  color: var(--teks-abu);
+  margin-bottom: 12px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed #e6ddd5;
+  padding-top: 10px;
+}
+
+.price {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--warna-aksen);
+}
+
+/* =========================================
+   6. ABOUT & CONTACT
+   ========================================= */
+.about-container {
+  background: var(--putih);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(44, 34, 30, 0.08);
+}
+
+.about-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.about-text {
+  padding: 20px;
+}
+
+.about-text p {
+  margin-bottom: 12px;
+  color: var(--teks-gelap);
+  font-size: 0.96rem;
+}
+
+.contact-card {
+  background: var(--putih);
+  padding: 24px 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(44, 34, 30, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #f0e8e0;
+  padding-bottom: 10px;
+}
+
+.contact-item strong {
+  color: var(--warna-primer);
+  font-size: 0.95rem;
+}
+
+.contact-item span {
+  color: var(--teks-abu);
+  font-size: 0.92rem;
+}
+
+.btn-wa {
+  display: block;
+  text-align: center;
+  background-color: #25d366;
+  color: var(--putih);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 13px;
+  border-radius: 12px;
+  margin-top: 6px;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+footer {
+  text-align: center;
+  padding: 22px 15px;
+  background-color: var(--warna-primer);
+  color: #b8aba4;
+  font-size: 0.85rem;
+}
+
+/* =========================================
+   7. TAMPILAN TABLET & LAPTOP (NAVBAR MUNCUL)
+   ========================================= */
+@media (min-width: 768px) {
+  header {
+    padding: 0 8%;
+  }
+
+  /* Sembunyikan tombol burger di laptop */
+  .burger-btn {
+    display: none;
+  }
+
+  /* Tampilkan 5 menu berjejer horizontal di laptop */
+  .nav-menu {
+    position: static;
+    width: auto;
+    max-height: none;
+    background-color: transparent;
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .nav-menu a {
+    padding: 6px 0;
+    font-size: 0.98rem;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+  }
+
+  /* Efek garis bawah halus saat kursor diarahkan ke menu di laptop */
+  .nav-menu a:hover,
+  .nav-menu a:active {
+    background-color: transparent;
+    color: var(--warna-aksen-terang);
+    padding-left: 0;
+    border-bottom: 2px solid var(--warna-aksen);
+  }
+
+  section {
+    padding: 60px 14%;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .about-img {
+    height: 100%;
+    min-height: 280px;
+  }
+}

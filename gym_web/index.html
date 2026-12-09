@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketWeb Studio GYM — Pusat Kebugaran & Latihan Modern</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <a href="#home" class="brand nav-link">
+      <span class="brand-icon">IP</span>
+      <span>IRONPULSE <strong>GYM</strong></span>
+    </a>
+
+    <div class="nav-right">
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#paket" class="nav-link">Paket</a>
+        <a href="#alat" class="nav-link">Alat-Alat</a>
+        <a href="#kontak" class="nav-link">Kontak & Place</a>
+      </nav>
+
+      <a href="#paket" class="btn-nav-cta nav-link">Join Member</a>
+
+      <button class="burger-btn" id="burgerBtn" aria-label="Buka atau tutup menu navigasi" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HOME: HERO SLIDER BERGULIR OTOMATIS KE KANAN (3 GAMBAR) -->
+    <section id="home" class="hero-slider">
+      <div class="slider-track" id="sliderTrack">
+        <!-- Slide 1 -->
+        <article class="slide" style="background-image: linear-gradient(95deg, rgba(9, 13, 22, 0.92) 0%, rgba(19, 27, 46, 0.65) 100%), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80');">
+          <div class="slide-inner">
+            <span class="hero-badge">OPEN DAILY • 06.00 – 22.00 WIB</span>
+            <h1>Bentuk Tubuh Ideal & Kekuatan Maksimal Mulai Hari Ini</h1>
+            <p>Fasilitas gym modern dengan alat standar internasional, area latihan luas, dan pilihan paket membership fleksibel.</p>
+            <div class="hero-btns">
+              <a href="#paket" class="btn-volt nav-link">Pilih Paket Langganan</a>
+              <a href="#alat" class="btn-ghost nav-link">Lihat Fasilitas Alat</a>
+            </div>
+          </div>
+        </article>
+        
+
+        <!-- Slide 2 -->
+        <article class="slide" style="background-image: linear-gradient(95deg, rgba(9, 13, 22, 0.92) 0%, rgba(19, 27, 46, 0.65) 100%), url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80');">
+          <div class="slide-inner">
+            <span class="hero-badge">STRENGTH & FREE WEIGHT ZONE</span>
+            <h1>Alat Latihan Lengkap untuk Pemula Hingga Atlet</h1>
+            <p>Mulai dari dumbbell set lengkap, squat rack, cable machine, hingga zona cardio berteknologi tinggi.</p>
+            <div class="hero-btns">
+              <a href="#paket" class="btn-volt nav-link">Daftar via WhatsApp</a>
+              <a href="#about" class="btn-ghost nav-link">Tentang Kami</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="slide" style="background-image: linear-gradient(95deg, rgba(9, 13, 22, 0.92) 0%, rgba(19, 27, 46, 0.65) 100%), url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=1400&q=80');">
+          <div class="slide-inner">
+            <span class="hero-badge">PROMO MEMBER BARU</span>
+            <h1>Tanpa Biaya Pendaftaran • Langsung Aktif di Hari Pertama</h1>
+            <p>Konsultasikan target kebugaranmu langsung dengan tim kami lewat WhatsApp Bisnis dan klaim sesi latihan pertamamu.</p>
+            <div class="hero-btns">
+              <a href="#paket" class="btn-volt nav-link">Klaim Paket Sekarang</a>
+              <a href="#kontak" class="btn-ghost nav-link">Cek Lokasi Gym</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <button type="button" class="slider-arrow prev" id="prevSlide" aria-label="Slide sebelumnya">&#10094;</button>
+      <button type="button" class="slider-arrow next" id="nextSlide" aria-label="Slide berikutnya">&#10095;</button>
+
+      <div class="slider-dots" id="sliderDots">
+        <button type="button" class="dot active" data-index="0" aria-label="Gambar 1"></button>
+        <button type="button" class="dot" data-index="1" aria-label="Gambar 2"></button>
+        <button type="button" class="dot" data-index="2" aria-label="Gambar 3"></button>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="section-block">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=80" alt="Suasana dalam IronPulse Gym" loading="lazy" />
+          <div class="about-exp-card">
+            <strong>50+</strong>
+            <span>Unit Alat Modern & Terawat</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="eyebrow">ABOUT IRONPULSE GYM</span>
+          <h2>Tempat Latihan Nyaman, Bersih, dan Fokus pada Hasil</h2>
+          <p>
+            IronPulse Gym hadir sebagai pusat kebugaran modern yang dirancang untuk membantu siapa saja—baik pemula yang baru mulai berolahraga maupun member berpengalaman—mencapai target fisik terbaiknya.
+          </p>
+          <p>
+            Dilengkapi sirkulasi udara optimal, ruang loker & shower bersih, serta peralatan latihan beban dan kardio yang selalu terawat setiap hari.
+          </p>
+
+          <div class="about-highlights">
+            <div class="hl-item">
+              <span class="hl-check">✓</span>
+              <div>
+                <strong>Akses Penuh Semua Alat</strong>
+                <span>Bebas gunakan zona cardio, mesin, & free weight</span>
+              </div>
+            </div>
+            <div class="hl-item">
+              <span class="hl-check">✓</span>
+              <div>
+                <strong>Loker & Shower Bersih</strong>
+                <span>Fasilitas bilas dan penyimpanan barang aman</span>
+              </div>
+            </div>
+            <div class="hl-item">
+              <span class="hl-check">✓</span>
+              <div>
+                <strong>Panduan Dasar Pemula</strong>
+                <span>Bantuan cara pakai alat yang aman oleh staf di lokasi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAKET MEMBERSHIP (LANGSUNG KE WHATSAPP BISNIS) -->
+    <section id="paket" class="section-block alt-section">
+      <div class="section-head center">
+        <span class="eyebrow">PAKET MEMBERSHIP</span>
+        <h2>Pilih Paket Latihan Sesuai Targetmu</h2>
+        <p>Klik tombol langganan pada paket pilihanmu untuk langsung terhubung ke WhatsApp Bisnis kami.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Paket 1: Harian / Visit -->
+        <article class="price-card">
+          <div class="price-head">
+            <span class="pkg-tag">FLEXIBLE</span>
+            <h3>Daily Visit (Harian)</h3>
+            <div class="price-amount">
+              <strong>Rp 35.000</strong>
+              <span>/ kedatangan</span>
+            </div>
+          </div>
+          <ul class="pkg-features">
+            <li>✓ Akses penuh seluruh alat gym 1 hari</li>
+            <li>✓ Penggunaan loker & ruang bilas</li>
+            <li>✓ Bebas datang di jam operasional</li>
+            <li>✓ Tanpa ikatan kontrak bulanan</li>
+          </ul>
+          <button type="button" class="btn-pkg-outline" onclick="openSubscribeModal('Daily Visit (Harian)', 'Rp 35.000 / kedatangan')">
+            Langganan via WA
+          </button>
+        </article>
+
+        <!-- Paket 2: Bulanan Populer -->
+        <article class="price-card featured">
+          <span class="popular-ribbon">PALING DIMINATI</span>
+          <div class="price-head">
+            <span class="pkg-tag volt">BEST VALUE</span>
+            <h3>Monthly Pro (1 Bulan)</h3>
+            <div class="price-amount">
+              <strong>Rp 250.000</strong>
+              <span>/ bulan</span>
+            </div>
+          </div>
+          <ul class="pkg-features">
+            <li>✓ Akses tak terbatas 30 hari penuh</li>
+            <li>✓ Bebas semua zona cardio, mesin, & beban</li>
+            <li>✓ Gratis 1x sesi pengenalan alat & ukur komposisi tubuh</li>
+            <li>✓ Gratis biaya administrasi member baru</li>
+          </ul>
+          <button type="button" class="btn-volt full-btn" onclick="openSubscribeModal('Monthly Pro (1 Bulan)', 'Rp 250.000 / bulan')">
+            Langganan Sekarang via WA
+          </button>
+        </article>
+
+        <!-- Paket 3: 3 Bulan + Coaching -->
+        <article class="price-card">
+          <div class="price-head">
+            <span class="pkg-tag">TRANSFORMASI</span>
+            <h3>Quarter Elite (3 Bulan)</h3>
+            <div class="price-amount">
+              <strong>Rp 650.000</strong>
+              <span>/ 3 bulan</span>
+            </div>
+          </div>
+          <ul class="pkg-features">
+            <li>✓ Akses gym tanpa batas selama 90 hari</li>
+            <li>✓ Hemat Rp 100.000 dibanding paket bulanan</li>
+            <li>✓ Gratis 2x sesi konsultasi program latihan</li>
+            <li>✓ Prioritas booking jadwal evaluasi progres</li>
+          </ul>
+          <button type="button" class="btn-pkg-outline" onclick="openSubscribeModal('Quarter Elite (3 Bulan)', 'Rp 650.000 / 3 bulan')">
+            Langganan via WA
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. ALAT-ALAT GYM -->
+    <section id="alat" class="section-block">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">FASILITAS & PERALATAN</span>
+          <h2>Alat-Alat Latihan di IronPulse Gym</h2>
+        </div>
+        <span class="head-sub">Standar Komersial • Rutin Disterilkan</span>
+      </div>
+
+      <div class="gear-grid">
+        <article class="gear-card">
+          <div class="gear-img">
+            <span class="gear-zone">FREE WEIGHTS</span>
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="Dumbbell dan Barbell Set" loading="lazy" />
+          </div>
+          <div class="gear-body">
+            <h3>Dumbbell Set & Olympic Barbell</h3>
+            <p>Pilihan beban lengkap mulai dari 2 kg hingga 50 kg beserta Olympic barbell dan bench adjustable untuk latihan otot menyeluruh.</p>
+          </div>
+        </article>
+
+        <article class="gear-card">
+          <div class="gear-img">
+            <span class="gear-zone">STRENGTH MACHINE</span>
+            <img src="https://images.unsplash.com/photo-1596357395217-80de13130e92?auto=format&fit=crop&w=800&q=80" alt="Cable Crossover dan Smith Machine" loading="lazy" />
+          </div>
+          <div class="gear-body">
+            <h3>Smith Machine & Cable Crossover</h3>
+            <p>Mesin katrol multifungsi dan Smith Machine dengan sistem pengunci pengaman untuk melatih dada, punggung, bahu, dan kaki secara stabil.</p>
+          </div>
+        </article>
+
+        <article class="gear-card">
+          <div class="gear-img">
+            <span class="gear-zone">CARDIO ZONE</span>
+            <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80" alt="Treadmill dan Sepeda Statis" loading="lazy" />
+          </div>
+          <div class="gear-body">
+            <h3>Commercial Treadmill & Air Bike</h3>
+            <p>Treadmill incline digital, rowing machine, dan assault air bike untuk membakar kalori dan meningkatkan daya tahan jantung.</p>
+          </div>
+        </article>
+
+        <article class="gear-card">
+          <div class="gear-img">
+            <span class="gear-zone">LEG & CORE</span>
+            <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=800&q=80" alt="Squat Rack dan Leg Press" loading="lazy" />
+          </div>
+          <div class="gear-body">
+            <h3>Power Squat Rack & Leg Press 45°</h3>
+            <p>Peralatan khusus latihan tubuh bagian bawah dengan bantalan ergonomis untuk kekuatan otot kaki dan postur tubuh.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. KONTAK & PLACE -->
+    <section id="kontak" class="section-block alt-section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">KONTAK & PLACE</span>
+          <h2>Kunjungi Lokasi Kami atau Hubungi WhatsApp Bisnis</h2>
+        </div>
+      </div>
+
+      <div class="contact-place-grid">
+        <!-- Info Alamat, Jam Buka, & Peta -->
+        <div class="place-card">
+          <h3>Lokasi & Jam Operasional</h3>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-badge">📍</span>
+              <div>
+                <strong>Alamat Place</strong>
+                <p>Jl. Soekarno Hatta No. 88, Lowokwaru, Kota Malang, Jawa Timur</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-badge">🕒</span>
+              <div>
+                <strong>Jam Buka</strong>
+                <p>Senin – Sabtu: 06.00 – 22.00 WIB<br />Minggu & Hari Libur: 07.00 – 20.00 WIB</p>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-badge">💬</span>
+              <div>
+                <strong>WhatsApp Bisnis</strong>
+                <p>+62 812-3456-7890 (Fast Response Admin Gym)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Peta Google Maps Embed -->
+          <div class="map-frame">
+            <iframe
+              title="Lokasi IronPulse Gym"
+              src="https://maps.google.com/maps?q=Jl.%20Soekarno%20Hatta%20Malang&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Form Tanya / Jadwalkan Kunjungan Langsung ke WA Bisnis -->
+        <div class="contact-form-card">
+          <h3>Tanya Admin / Jadwalkan Kunjungan</h3>
+          <p>Isi data singkat di bawah, pesan akan langsung terbuka di WhatsApp Bisnis kami.</p>
+
+          <form id="directWaForm" class="wa-form">
+            <label>
+              <span>Nama Lengkap *</span>
+              <input type="text" id="askName" placeholder="Masukkan nama kamu" required />
+            </label>
+
+            <label>
+              <span>Keperluan *</span>
+              <select id="askTopic">
+                <option value="Daftar Paket Membership">Daftar Paket Membership</option>
+                <option value="Tanya Promo & Jadwal Latihan">Tanya Promo & Jadwal Latihan</option>
+                <option value="Jadwalkan Survei / Trial Kunjungan">Jadwalkan Survei / Trial Kunjungan</option>
+                <option value="Tanya Personal Trainer">Tanya Personal Trainer</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Pesan Tambahan</span>
+              <textarea id="askMessage" rows="3" placeholder="Contoh: Halo admin, saya mau tanya apakah besok pagi bisa langsung daftar paket bulanan?"></textarea>
+            </label>
+
+            <button type="submit" class="btn-volt full-btn">
+              Kirim ke WhatsApp Bisnis
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>IRONPULSE GYM • Kekuatan, Konsistensi, & Kesehatan</p>
+  </footer>
+
+  <!-- MODAL PENDAFTARAN PAKET LANGGANAN KE WA BISNIS -->
+  <div class="modal-overlay" id="subOverlay" hidden></div>
+  <div class="sub-modal" id="subModal" hidden>
+    <div class="modal-head">
+      <h3>Daftar Paket Langganan</h3>
+      <button type="button" class="close-modal-btn" id="closeSubBtn" aria-label="Tutup">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="chosen-pkg-box" id="chosenPkgBox"></div>
+
+      <form id="subscribeWaForm" class="wa-form">
+        <label>
+          <span>Nama Lengkap *</span>
+          <input type="text" id="memberName" placeholder="Contoh: Raka Pratama" required />
+        </label>
+
+        <label>
+          <span>Rencana Mulai Latihan *</span>
+          <input type="date" id="startDate" required />
+        </label>
+
+        <label>
+          <span>Target / Catatan (Opsional)</span>
+          <input type="text" id="memberGoal" placeholder="Misal: Turun berat badan / tambah massa otot" />
+        </label>
+
+        <button type="submit" class="btn-volt full-btn">
+          Lanjut ke WhatsApp Bisnis
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // GANTI DENGAN NOMOR WHATSAPP BISNIS KAMU (Format: 628xxxxxxxxxx)
+    const NOMOR_WA_BISNIS = "6281234567890";
+
+    // ==========================================
+    // 1. BURGER MENU & SMOOTH SCROLL
+    // ==========================================
+    const burgerBtn = document.getElementById("burgerBtn");
+    const navMenu = document.getElementById("navMenu");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = navMenu.classList.toggle("open");
+      burgerBtn.classList.toggle("active", isOpen);
+      burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          navMenu.classList.remove("open");
+          burgerBtn.classList.remove("active");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    // ==========================================
+    // 2. HERO SLIDER BERGULIR OTOMATIS KE KANAN
+    // ==========================================
+    const sliderTrack = document.getElementById("sliderTrack");
+    const slides = document.querySelectorAll(".slide");
+    const dots = document.querySelectorAll(".dot");
+    const prevBtn = document.getElementById("prevSlide");
+    const nextBtn = document.getElementById("nextSlide");
+
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    // Posisi awal di slide terakhir agar gerakan otomatis menggeser ke kanan (maju ke slide berikutnya)
+    function updateSliderPosition() {
+      sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSliderPosition();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateSliderPosition();
+    }
+
+    let autoSlide = setInterval(nextSlide, 4200);
+
+    function resetTimer() {
+      clearInterval(autoSlide);
+      autoSlide = setInterval(nextSlide, 4200);
+    }
+
+    nextBtn.addEventListener("click", () => { nextSlide(); resetTimer(); });
+    prevBtn.addEventListener("click", () => { prevSlide(); resetTimer(); });
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        currentSlide = Number(dot.dataset.index);
+        updateSliderPosition();
+        resetTimer();
+      });
+    });
+
+    // ==========================================
+    // 3. MODAL LANGGANAN PAKET -> WHATSAPP BISNIS
+    // ==========================================
+    const subOverlay = document.getElementById("subOverlay");
+    const subModal = document.getElementById("subModal");
+    const closeSubBtn = document.getElementById("closeSubBtn");
+    const chosenPkgBox = document.getElementById("chosenPkgBox");
+    const subscribeWaForm = document.getElementById("subscribeWaForm");
+    const startDateInput = document.getElementById("startDate");
+
+    let selectedPackage = { name: "", price: "" };
+
+    // Set default tanggal hari ini
+    startDateInput.valueAsDate = new Date();
+
+    window.openSubscribeModal = function(pkgName, pkgPrice) {
+      selectedPackage = { name: pkgName, price: pkgPrice };
+      chosenPkgBox.innerHTML = `
+        <span>Paket Pilihan</span>
+        <h4>${pkgName}</h4>
+        <strong>${pkgPrice}</strong>
+      `;
+      subOverlay.hidden = false;
+      subModal.hidden = false;
+    };
+
+    function closeSubscribeModal() {
+      subOverlay.hidden = true;
+      subModal.hidden = true;
+    }
+
+    closeSubBtn.addEventListener("click", closeSubscribeModal);
+    subOverlay.addEventListener("click", closeSubscribeModal);
+
+    subscribeWaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("memberName").value.trim();
+      const tanggal = startDateInput.value;
+      const target = document.getElementById("memberGoal").value.trim() || "-";
+
+      const pesan =
+        `Halo *IRONPULSE GYM*, saya ingin mendaftar langganan membership:\n\n` +
+        `• *Paket:* ${selectedPackage.name}\n` +
+        `• *Biaya:* ${selectedPackage.price}\n` +
+        `• *Nama Member:* ${nama}\n` +
+        `• *Rencana Mulai:* ${tanggal}\n` +
+        `• *Target Latihan:* ${target}\n\n` +
+        `Mohon info konfirmasi pendaftaran & pembayarannya ya, terima kasih!`;
+
+      window.open(`https://wa.me/${NOMOR_WA_BISNIS}?text=${encodeURIComponent(pesan)}`, "_blank");
+      closeSubscribeModal();
+    });
+
+    // ==========================================
+    // 4. FORM KONTAK & PLACE -> WHATSAPP BISNIS
+    // ==========================================
+    const directWaForm = document.getElementById("directWaForm");
+    directWaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nama = document.getElementById("askName").value.trim();
+      const topik = document.getElementById("askTopic").value;
+      const catatan = document.getElementById("askMessage").value.trim() || "-";
+
+      const pesan =
+        `Halo *IRONPULSE GYM*, saya ingin bertanya:\n\n` +
+        `• *Nama:* ${nama}\n` +
+        `• *Keperluan:* ${topik}\n` +
+        `• *Pesan:* ${catatan}`;
+
+      window.open(`https://wa.me/${NOMOR_WA_BISNIS}?text=${encodeURIComponent(pesan)}`, "_blank");
+    });
+  </script>
+</body>
+</html>
