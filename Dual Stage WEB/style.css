@@ -527,3 +527,89 @@ h2 {
         gap: 4px;
     }
 }
+
+/* FOOTER BAGIAN BAWAH */
+.site-footer {
+    background-color: var(--bg-soft);
+    border-top: 1px solid var(--gray-border);
+    margin-top: 24px;
+    padding-top: 32px;
+}
+
+.footer-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 5% 28px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    gap: 24px;
+}
+
+.footer-brand p {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    color: var(--gray-muted);
+    line-height: 1.5;
+    max-width: 300px;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.footer-links button {
+    background: transparent;
+    border: none;
+    padding: 2px 0;
+    font-size: 0.88rem;
+    color: var(--gray-muted);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.footer-links button:hover {
+    color: var(--accent);
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--gray-muted);
+}
+
+.footer-contact a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-contact a:hover {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--gray-border);
+    padding: 14px 5%;
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--gray-muted);
+}
+
+@media (max-width: 768px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
