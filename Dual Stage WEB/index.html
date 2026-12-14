@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Katalog Baju — Preorder & Desain</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .size-card img { width: 100%; height: auto; display: block; margin-top: 12px; border-radius: 8px; }
+    </style>
 </head>
 <body>
 
@@ -15,6 +18,7 @@
         <nav class="nav-menu" id="navMenu">
             <button class="nav-btn active" onclick="openPage('home', this)">Home</button>
             <button class="nav-btn" onclick="openPage('about', this)">About</button>
+            <button class="nav-btn" onclick="openPage('size', this)">Size</button>
             <button class="nav-btn" onclick="openPage('product', this)">Product</button>
             <button class="nav-btn" onclick="openPage('thread', this)">Thread</button>
             <button class="nav-btn" onclick="openPage('cp', this)">CB</button>
@@ -94,6 +98,7 @@
                         <h4>Menu</h4>
                         <button type="button" onclick="openPage('home', null)">Home</button>
                         <button type="button" onclick="openPage('about', null)">About</button>
+                        <button type="button" onclick="openPage('size', null)">Size</button>
                         <button type="button" onclick="openPage('product', null)">Product</button>
                         <button type="button" onclick="openPage('thread', null)">Thread</button>
                         <button type="button" onclick="openPage('cp', null)">CB</button>
@@ -109,6 +114,53 @@
                 </div>
             </footer>
         </section>
+
+        <!-- 2B. SIZE: PANDUAN UKURAN OVERSIZE & REGULAR FIT -->
+        <section id="size" class="page">
+            <div class="container">
+                <span class="section-label">PANDUAN UKURAN</span>
+                <h2>Size Chart</h2>
+                <p class="lead">Cek ukuran panjang dan lebar baju sebelum preorder supaya pas di badan.</p>
+
+                <div class="material-grid">
+                    <div class="material-card size-card">
+                        <h3>Oversize</h3>
+                        <img src="gambar/size-oversize.png" alt="Size chart baju Oversize">
+                    </div>
+                    <div class="material-card size-card">
+                        <h3>Regular Fit</h3>
+                        <img src="gambar/size-regular.png" alt="Size chart baju Regular Fit">
+                    </div>
+                </div>
+            </div>
+
+            <footer class="site-footer">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <div class="brand">DUAL◦<span>ST</span></div>
+                        <p>Katalog desain & pre-order baju harian dengan potongan nyaman.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Menu</h4>
+                        <button type="button" onclick="openPage('home', null)">Home</button>
+                        <button type="button" onclick="openPage('about', null)">About</button>
+                        <button type="button" onclick="openPage('size', null)">Size</button>
+                        <button type="button" onclick="openPage('product', null)">Product</button>
+                        <button type="button" onclick="openPage('thread', null)">Thread</button>
+                        <button type="button" onclick="openPage('cp', null)">CB</button>
+                    </div>
+                    <div class="footer-contact">
+                        <h4>Kontak</h4>
+                        <a href="https://wa.me/628139171636" target="_blank" rel="noopener">WhatsApp: +62 813-9171-636</a>
+                        <span>Senin – Sabtu, 09.00 – 20.00 WIB</span>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <span>© 2026 DUAL◦ST. All rights reserved.</span>
+                </div>
+            </footer>
+        </section>
+
 
         <!-- 3. PRODUCT: KATEGORI + SLIDER FOTO DI TIAP CARD + BELI PREORDER & HARGA -->
         <section id="product" class="page">
@@ -310,6 +362,7 @@
                         <h4>Menu</h4>
                         <button type="button" onclick="openPage('home', null)">Home</button>
                         <button type="button" onclick="openPage('about', null)">About</button>
+                        <button type="button" onclick="openPage('size', null)">Size</button>
                         <button type="button" onclick="openPage('product', null)">Product</button>
                         <button type="button" onclick="openPage('thread', null)">Thread</button>
                         <button type="button" onclick="openPage('cp', null)">CP</button>
@@ -398,6 +451,7 @@
                         <h4>Menu</h4>
                         <button type="button" onclick="openPage('home', null)">Home</button>
                         <button type="button" onclick="openPage('about', null)">About</button>
+                        <button type="button" onclick="openPage('size', null)">Size</button>
                         <button type="button" onclick="openPage('product', null)">Product</button>
                         <button type="button" onclick="openPage('thread', null)">Thread</button>
                         <button type="button" onclick="openPage('cp', null)">CP</button>
@@ -451,6 +505,7 @@
                         <h4>Menu</h4>
                         <button type="button" onclick="openPage('home', null)">Home</button>
                         <button type="button" onclick="openPage('about', null)">About</button>
+                        <button type="button" onclick="openPage('size', null)">Size</button>
                         <button type="button" onclick="openPage('product', null)">Product</button>
                         <button type="button" onclick="openPage('thread', null)">Thread</button>
                         <button type="button" onclick="openPage('cp', null)">CP</button>
