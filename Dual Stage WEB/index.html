@@ -626,34 +626,48 @@
                 threadViewport.scrollTop = 0;
             }
         }, 28);
+    </script>
+    <script>
+        // Pesan WhatsApp Preorder Otomatis (script terpisah supaya tetap jalan walau script lain error)
+        (function () {
+            var NOMOR_WA = '628139171636';
 
-        // 7. Pesan WhatsApp Preorder Otomatis (produk, kode, kategori, harga, foto)
-        document.querySelectorAll('.product-card .btn-preorder').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const card     = this.closest('.product-card');
-                const kode     = card.dataset.kode;
-                const kategori = card.querySelector('.cat-badge').textContent.trim();
-                const judul    = card.querySelector('.product-title').textContent.trim();
-                const harga    = card.querySelector('.price-tag').textContent.trim();
-                const slider   = card.querySelector('.card-slider');
-                const idx      = parseInt(slider.getAttribute('data-index'), 10) || 0;
-                const img      = card.querySelectorAll('.card-slides img')[idx];
-                const foto     = new URL(img.getAttribute('src'), location.href).href;
+            function teks(card, sel) {
+                var el = card.querySelector(sel);
+                return el ? el.textContent.trim() : '-';
+            }
 
-                const pesan =
-`Halo min, saya mau Beli Preorder:
+            function buatLink(card) {
+                var foto = '';
+                try {
+                    var imgs = card.querySelectorAll('.card-slides img');
+                    var slider = card.querySelector('.card-slider');
+                    var idx = slider ? (parseInt(slider.getAttribute('data-index'), 10) || 0) : 0;
+                    var img = imgs[idx] || imgs[0];
+                    foto = new URL(img.getAttribute('src'), location.href).href;
+                } catch (e) {}
 
-*Produk:* ${judul}
-*Kode Desain:* ${kode}
-*Kategori:* ${kategori}
-*Harga:* ${harga}
-*Foto:* ${foto}
+                var pesan = 'Halo min, saya mau Beli Preorder:\n\n' +
+                    '*Produk:* ' + teks(card, '.product-title') + '\n' +
+                    '*Kode Desain:* ' + (card.getAttribute('data-kode') || '-') + '\n' +
+                    '*Kategori:* ' + teks(card, '.cat-badge') + '\n' +
+                    '*Harga:* ' + teks(card, '.price-tag') + '\n' +
+                    (foto ? '*Foto:* ' + foto + '\n' : '') +
+                    '\nMohon info ukuran & cara pemesanannya ya.';
 
-Mohon info ukuran & cara pemesanannya ya.`;
+                return 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(pesan);
+            }
 
-                this.href = 'https://wa.me/628139171636?text=' + encodeURIComponent(pesan);
+            document.querySelectorAll('.product-card').forEach(function (card) {
+                var btn = card.querySelector('.btn-preorder');
+                if (!btn) return;
+                function perbarui() { btn.href = buatLink(card); }
+                perbarui(); // sudah terisi sejak halaman dibuka
+                ['pointerdown', 'touchstart', 'mouseenter', 'click'].forEach(function (ev) {
+                    btn.addEventListener(ev, perbarui, { passive: true });
+                });
             });
-        });
+        })();
     </script>
 </body>
 </html>
