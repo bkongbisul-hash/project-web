@@ -655,12 +655,13 @@
                     (foto ? '*Foto:* ' + foto + '\n' : '') +
                     '\nMohon info ukuran & cara pemesanannya ya.';
 
-                return 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(pesan);
+                return 'https://api.whatsapp.com/send?phone=' + NOMOR_WA + '&text=' + encodeURIComponent(pesan);
             }
 
             document.querySelectorAll('.product-card').forEach(function (card) {
                 var btn = card.querySelector('.btn-preorder');
                 if (!btn) return;
+                btn.removeAttribute('target'); // buka di tab yang sama, lebih stabil di HP
                 function perbarui() { btn.href = buatLink(card); }
                 perbarui(); // sudah terisi sejak halaman dibuka
                 ['pointerdown', 'touchstart', 'mouseenter', 'click'].forEach(function (ev) {
